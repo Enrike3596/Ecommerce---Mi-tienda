@@ -58,6 +58,15 @@ src/app/
 └── shared/            # header, footer, tarjeta, modales, carrito, toast
 ```
 
+## Despliegue en GitHub Pages
+
+El sitio se publica automáticamente con el workflow `.github/workflows/deploy-pages.yml` en cada push a `main`.
+
+- URL: https://enrike3596.github.io/Ecommerce---Mi-tienda/
+- El build se genera con `--base-href /Ecommerce---Mi-tienda/`, obligatorio para que los assets carguen desde la subruta del repositorio.
+- El workflow configura Pages para usar GitHub Actions y publica `dist/Mi-Tienda/browser`.
+- Si el despliegue falla por permisos, ve a **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions**, luego ejecuta de nuevo el workflow desde la pestaña **Actions**.
+
 ## Notas
 
 - Precios en COP con `Intl.NumberFormat('es-CO')`; envío gratis desde `$250.000`.
