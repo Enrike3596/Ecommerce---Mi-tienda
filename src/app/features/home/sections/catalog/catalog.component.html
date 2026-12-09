@@ -1,0 +1,228 @@
+<section id="tienda" class="relative py-20 sm:py-24 lg:py-28">
+  <div class="container-page">
+    <!-- Encabezado -->
+    <div class="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-xl">
+        <span class="eyebrow">
+          <span class="h-px w-8 bg-current"></span>
+          La colección SS26
+        </span>
+        <h2
+          class="mt-4 font-display text-4xl font-light leading-[1.02] tracking-[-0.02em] text-ink-500 dark:text-white sm:text-5xl"
+        >
+          Piezas que <em class="font-light not-italic text-ocean-500 dark:text-horizon-400">se quedan</em>.
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-ink-500/55 dark:text-alice-700/50">
+          Una selección corta y consciente. Filtra por categoría, talla o presupuesto y encuentra
+          la prenda que vas a usar una y otra vez.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <div class="relative w-full sm:w-64">
+          <svg
+            class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500/35 dark:text-alice-700/35"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            class="field pl-11"
+            placeholder="Buscar en la colección…"
+            aria-label="Buscar productos en la colección"
+            [value]="shop.query()"
+            (input)="onSearch($event)"
+          />
+        </div>
+
+        <div class="relative">
+          <select
+            class="field cursor-pointer appearance-none pr-10"
+            aria-label="Ordenar productos"
+            [value]="shop.sort()"
+            (change)="onSort($event)"
+          >
+            @for (option of sortOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+          <svg
+            class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500/40 dark:text-alice-700/35"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de filtros -->
+    <div
+      class="mt-8 rounded-2xl border border-ink-500/[0.07] bg-white/70 p-3 shadow-[0_16px_40px_-32px_rgba(7,21,36,0.4)] backdrop-blur dark:border-white/[0.07] dark:bg-ink-400/40 sm:p-4"
+    >
+      <div class="flex items-center gap-2">
+        <div class="flex flex-1 gap-2 overflow-x-auto pb-1 no-scrollbar">
+          @for (category of categories; track category.id) {
+            <button type="button" [class]="categoryClass(category.id)" (click)="shop.setCategory(category.id)">
+              {{ category.label }}
+            </button>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="inline-flex shrink-0 items-center gap-2 rounded-full border border-ink-500/10 bg-white px-4 py-2 text-xs font-bold text-ink-500/70 transition hover:border-ocean-500/40 hover:text-ocean-600 dark:border-white/10 dark:bg-white/5 dark:text-alice-700/70 dark:hover:border-horizon-500/40 dark:hover:text-horizon-400"
+          [attr.aria-expanded]="filtersOpen()"
+          (click)="filtersOpen.update((open) => !open)"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" d="M4 6h16M7 12h10M10 18h4" />
+          </svg>
+          Filtros
+          @if (activeFilterCount() > 0) {
+            <span
+              class="flex h-5 min-w-5 items-center justify-center rounded-full bg-ocean-500 px-1 text-[10px] font-extrabold text-white"
+            >
+              {{ activeFilterCount() }}
+            </span>
+          }
+        </button>
+      </div>
+
+      @if (filtersOpen()) {
+        <div
+          class="mt-4 grid gap-5 border-t border-ink-500/[0.07] pt-4 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <div>
+            <label class="field-label" for="filter-size">Talla</label>
+            <div class="relative">
+              <select
+                id="filter-size"
+                class="field cursor-pointer appearance-none pr-10"
+                [value]="shop.size()"
+                (change)="onSize($event)"
+              >
+                @for (size of sizes; track size) {
+                  <option [value]="size === 'Todas' ? 'todas' : size">{{ size }}</option>
+                }
+              </select>
+              <svg
+                class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500/40 dark:text-alice-700/35"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <div class="flex items-center justify-between">
+              <label class="field-label mb-0" for="filter-price">Precio máximo</label>
+              <span class="text-xs font-extrabold text-ocean-600 dark:text-horizon-400">
+                {{ formatPrice(shop.maxPrice()) }}
+              </span>
+            </div>
+            <input
+              id="filter-price"
+              type="range"
+              class="mt-4 w-full cursor-pointer accent-ocean-500"
+              [min]="minPriceLimit"
+              [max]="maxPriceLimit"
+              step="10000"
+              [value]="shop.maxPrice()"
+              (input)="onPrice($event)"
+            />
+            <div class="mt-1 flex justify-between text-[10px] font-semibold text-ink-500/35 dark:text-alice-700/30">
+              <span>{{ formatPrice(minPriceLimit) }}</span>
+              <span>{{ formatPrice(maxPriceLimit) }}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between gap-3">
+            <label
+              class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink-500/10 bg-white px-3 py-2.5 dark:border-white/10 dark:bg-white/5"
+            >
+              <span class="text-xs font-bold text-ink-500/65 dark:text-alice-700/60">Solo novedades</span>
+              <span class="relative flex h-5 w-9 items-center">
+                <input
+                  type="checkbox"
+                  class="peer h-5 w-9 cursor-pointer appearance-none rounded-full bg-ink-500/15 transition checked:bg-ocean-500 dark:bg-white/15"
+                  [checked]="onlyNew()"
+                  (change)="onlyNew.set(!onlyNew())"
+                />
+                <span
+                  class="pointer-events-none absolute left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4"
+                ></span>
+              </span>
+            </label>
+
+            <button type="button" class="btn-soft justify-center px-4 py-2.5 text-xs" (click)="clearFilters()">
+              Limpiar filtros
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Resultados -->
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs font-semibold text-ink-500/45 dark:text-alice-700/40">
+        {{ filtered().length }}
+        {{ filtered().length === 1 ? 'pieza encontrada' : 'piezas encontradas' }}
+        @if (shop.query().trim()) {
+          <span>para “{{ shop.query() }}”</span>
+        }
+      </p>
+
+      @if (shop.hasActiveFilters() || onlyNew()) {
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 transition hover:text-ocean-500 dark:text-horizon-400 dark:hover:text-horizon-300"
+          (click)="clearFilters()"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+          Limpiar filtros
+        </button>
+      }
+    </div>
+
+    <!-- Grid -->
+    <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+      @for (product of filtered(); track product.id) {
+        <app-product-card [product]="product" />
+      } @empty {
+        <div
+          class="col-span-full flex flex-col items-center justify-center rounded-3xl border border-dashed border-ink-500/15 bg-white/60 px-6 py-20 text-center dark:border-white/15 dark:bg-white/[0.03]"
+        >
+          <span
+            class="flex h-20 w-20 items-center justify-center rounded-full bg-ocean-500/10 text-ocean-500 dark:bg-horizon-500/10 dark:text-horizon-400"
+          >
+            <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+            </svg>
+          </span>
+          <h3 class="mt-5 font-display text-2xl text-ink-500 dark:text-white">No encontramos esa pieza</h3>
+          <p class="mt-2 max-w-sm text-sm leading-relaxed text-ink-500/50 dark:text-alice-700/45">
+            Prueba con otra categoría, amplía el rango de precio o limpia los filtros para ver toda
+            la colección.
+          </p>
+          <button type="button" class="btn-primary mt-6" (click)="clearFilters()">Ver toda la colección</button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,119 @@
+<article
+  class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink-500/[0.07] bg-white shadow-[0_18px_50px_-34px_rgba(7,21,36,0.4)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_70px_-32px_rgba(33,107,181,0.45)] dark:border-white/[0.07] dark:bg-ink-400/60"
+>
+  <div class="relative">
+    <div class="hover-gallery aspect-[3/4] w-full cursor-pointer" (click)="quickView()">
+      @for (image of product().images; track image; let i = $index) {
+        <img
+          [src]="image"
+          [alt]="product().name + ' — vista ' + (i + 1)"
+          [loading]="i === 0 ? 'eager' : 'lazy'"
+          decoding="async"
+        />
+      }
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-500/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      ></div>
+    </div>
+
+    <div class="absolute left-3 top-3 flex flex-col items-start gap-2">
+      @if (product().badge) {
+        <span [class]="badgeClass()">{{ product().badge }}</span>
+      }
+      @if (product().isNew && product().badge !== 'Nuevo') {
+        <span
+          class="rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-500 shadow-sm backdrop-blur dark:bg-ink-500/85 dark:text-white"
+        >
+          Nuevo
+        </span>
+      }
+    </div>
+
+    <span
+      class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold text-ink-500 shadow-sm backdrop-blur dark:bg-ink-500/85 dark:text-white"
+    >
+      <svg class="h-3 w-3 text-amber-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path
+          d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.57 4.84h5.09c.97 0 1.37 1.24.59 1.81l-4.12 2.99 1.57 4.84c.3.92-.75 1.69-1.54 1.12l-4.12-3-4.12 3c-.79.57-1.84-.2-1.54-1.12l1.57-4.84-4.12-3c-.78-.57-.38-1.8.59-1.8h5.09L9.05 2.93Z"
+        />
+      </svg>
+      {{ product().rating.toFixed(1) }}
+    </span>
+
+    <button
+      type="button"
+      (click)="quickView()"
+      class="absolute inset-x-3 bottom-3 translate-y-3 rounded-full bg-white/95 px-4 py-2.5 text-xs font-bold text-ink-500 opacity-0 shadow-lg backdrop-blur transition-all duration-300 hover:bg-white group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 dark:bg-ink-500/95 dark:text-white dark:hover:bg-ink-500"
+    >
+      Vista rápida
+    </button>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+    <div class="flex items-center justify-between gap-2">
+      <span
+        class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-ocean-500/80 dark:text-horizon-400/80"
+      >
+        {{ categoryLabel() }}
+      </span>
+      <div class="flex -space-x-1">
+        @for (color of product().colors.slice(0, 3); track color.name) {
+          <span
+            class="h-3.5 w-3.5 rounded-full border border-white ring-1 ring-ink-500/10 dark:border-ink-400 dark:ring-white/15"
+            [style.background]="color.hex"
+            [title]="color.name"
+          ></span>
+        }
+      </div>
+    </div>
+
+    <button type="button" class="text-left" (click)="quickView()">
+      <h3
+        class="font-display text-lg leading-tight text-ink-500 transition-colors group-hover:text-ocean-600 dark:text-alice-700 dark:group-hover:text-horizon-400"
+      >
+        {{ product().name }}
+      </h3>
+      <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-500/55 dark:text-alice-700/50">
+        {{ product().description }}
+      </p>
+    </button>
+
+    <div class="mt-auto flex items-end justify-between gap-2 pt-1">
+      <div class="min-w-0">
+        <p class="whitespace-nowrap font-display text-lg leading-none text-ink-500 dark:text-white sm:text-xl">
+          {{ price() }}
+        </p>
+        @if (compareAt()) {
+          <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-ink-500/40 dark:text-alice-700/35 sm:text-xs">
+            <span class="whitespace-nowrap line-through">{{ compareAt() }}</span>
+            @if (discount()) {
+              <span class="whitespace-nowrap font-bold text-ocean-600 dark:text-horizon-400">-{{ discount() }}%</span>
+            }
+          </p>
+        }
+      </div>
+
+      <button
+        type="button"
+        [class]="addButtonClass()"
+        [attr.aria-label]="'Agregar ' + product().name + ' al carrito'"
+        (click)="addToCart()"
+      >
+        @if (added()) {
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+          </svg>
+        } @else {
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13 5.4 5M7 13l-2.3 4.6A1 1 0 0 0 5.6 19H19M9 22a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+            />
+          </svg>
+        }
+        <span class="hidden sm:inline">{{ added() ? 'Añadido' : 'Agregar' }}</span>
+      </button>
+    </div>
+  </div>
+</article>

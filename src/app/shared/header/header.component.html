@@ -1,0 +1,367 @@
+<!-- Barra de anuncios -->
+<div class="relative z-10 overflow-hidden bg-ink-500 text-white dark:bg-ink-100">
+  <div class="flex w-max animate-marquee items-center">
+    @for (group of [0, 1]; track group) {
+      <div class="flex items-center">
+        @for (message of announcements; track message) {
+          <span
+            class="flex items-center gap-3 whitespace-nowrap px-6 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-alice-700/75"
+          >
+            <span class="h-1 w-1 rounded-full bg-horizon-500"></span>
+            {{ message }}
+          </span>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Navegación flotante -->
+<div class="sticky top-3 z-50 px-3 pt-3 sm:px-5">
+  <nav
+    class="relative mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 rounded-2xl border border-white/60 bg-white/85 px-3 shadow-[0_14px_44px_-20px_rgba(7,21,36,0.4)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-ink-500/85 sm:px-5 lg:h-[72px] lg:px-6"
+    aria-label="Navegación principal"
+  >
+    <!-- Marca -->
+    <a
+      href="#inicio"
+      class="flex shrink-0 items-center gap-2.5"
+      aria-label="MAREA Atelier — ir al inicio"
+      (click)="mobileOpen.set(false)"
+    >
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-ink-500 text-white dark:bg-white dark:text-ink-500"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M2.5 9.5c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2M2.5 15c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2"
+          />
+        </svg>
+      </span>
+      <span class="leading-none">
+        <span class="block font-display text-xl font-semibold tracking-[0.14em] text-ink-500 dark:text-white">
+          MAREA
+        </span>
+        <span class="mt-0.5 block text-[8px] font-extrabold uppercase tracking-[0.34em] text-ink-500/45 dark:text-alice-700/45">
+          Atelier
+        </span>
+      </span>
+    </a>
+
+    <!-- Navegación escritorio -->
+    <ul class="hidden items-center gap-0.5 lg:flex">
+      @for (link of primaryLinks; track link.href) {
+        <li>
+          <a
+            [href]="link.href"
+            class="inline-flex items-center rounded-full px-3.5 py-2 text-sm font-semibold text-ink-500/65 transition-all duration-300 hover:bg-ocean-500/5 hover:text-ocean-600 dark:text-alice-700/65 dark:hover:bg-white/5 dark:hover:text-horizon-400 xl:px-4"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+
+      <li class="group relative">
+        <button
+          type="button"
+          class="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold text-ink-500/65 transition-all duration-300 hover:bg-ocean-500/5 hover:text-ocean-600 dark:text-alice-700/65 dark:hover:bg-white/5 dark:hover:text-horizon-400 xl:px-4"
+          aria-haspopup="true"
+        >
+          Colecciones
+          <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+
+        <div
+          class="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+        >
+          <div
+            class="rounded-2xl border border-ink-500/10 bg-white p-2 shadow-2xl dark:border-white/10 dark:bg-ink-400"
+          >
+            @for (category of products.categories; track category.id) {
+              <a
+                href="#tienda"
+                class="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold text-ink-500/70 transition hover:bg-ocean-500/5 hover:text-ocean-600 dark:text-alice-700/70 dark:hover:bg-white/5 dark:hover:text-horizon-400"
+                (click)="selectCategory(category.id)"
+              >
+                {{ category.label }}
+                <span class="text-[10px] font-bold text-ink-500/35 dark:text-alice-700/30">
+                  {{ countFor(category.id) }}
+                </span>
+              </a>
+            }
+          </div>
+        </div>
+      </li>
+
+      @for (link of secondaryLinks; track link.href) {
+        <li>
+          <a
+            [href]="link.href"
+            class="inline-flex items-center rounded-full px-3.5 py-2 text-sm font-semibold text-ink-500/65 transition-all duration-300 hover:bg-ocean-500/5 hover:text-ocean-600 dark:text-alice-700/65 dark:hover:bg-white/5 dark:hover:text-horizon-400 xl:px-4"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Acciones -->
+    <div class="flex items-center gap-0.5 sm:gap-1">
+      <button
+        type="button"
+        class="icon-btn"
+        [attr.aria-label]="searchOpen() ? 'Cerrar búsqueda' : 'Buscar productos'"
+        [attr.aria-expanded]="searchOpen()"
+        (click)="toggleSearch()"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn hidden sm:inline-flex"
+        [attr.aria-label]="theme.theme() === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'"
+        (click)="theme.toggle()"
+      >
+        @if (theme.theme() === 'dark') {
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        } @else {
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z" />
+          </svg>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn hidden sm:inline-flex"
+        aria-label="Mi cuenta"
+        (click)="openAuth()"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="3.5" />
+          <path stroke-linecap="round" d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn relative"
+        [attr.aria-label]="'Abrir carrito, ' + cart.count() + ' artículos'"
+        (click)="cart.open()"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13 5.4 5M7 13l-2.3 4.6A1 1 0 0 0 5.6 19H19M9 22a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+          />
+        </svg>
+        @if (cart.count() > 0) {
+          <span
+            class="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-ocean-500 px-1 text-[10px] font-extrabold text-white ring-2 ring-white dark:ring-ink-500"
+          >
+            {{ cart.count() }}
+          </span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn lg:hidden"
+        [attr.aria-label]="mobileOpen() ? 'Cerrar menú' : 'Abrir menú'"
+        [attr.aria-expanded]="mobileOpen()"
+        (click)="toggleMobile()"
+      >
+        @if (mobileOpen()) {
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        } @else {
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        }
+      </button>
+    </div>
+
+    <!-- Panel de búsqueda -->
+    @if (searchOpen()) {
+      <div
+        class="absolute left-0 right-0 top-[calc(100%+0.6rem)] z-50 animate-scale-in rounded-2xl border border-ink-500/10 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-ink-400 sm:p-5"
+      >
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500/40 dark:text-alice-700/35"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              class="field pl-11"
+              placeholder="Busca prendas, materiales o categorías…"
+              [ngModel]="searchTerm()"
+              (ngModelChange)="onSearchInput($event)"
+              [ngModelOptions]="{ standalone: true }"
+              (keydown.enter)="submitSearch()"
+              autofocus
+            />
+          </div>
+          <button type="button" class="icon-btn" aria-label="Cerrar búsqueda" (click)="closeSearch()">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        @if (results().length > 0) {
+          <div class="mt-3 divide-y divide-ink-500/5 dark:divide-white/5">
+            @for (product of results(); track product.id) {
+              <button
+                type="button"
+                class="flex w-full items-center gap-3 rounded-xl px-2 py-2.5 text-left transition hover:bg-ink-500/[0.03] dark:hover:bg-white/5"
+                (click)="openProduct(product)"
+              >
+                <img
+                  [src]="product.images[0]"
+                  [alt]="product.name"
+                  class="h-12 w-12 rounded-lg object-cover"
+                  loading="lazy"
+                />
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-sm font-bold text-ink-500 dark:text-white">
+                    {{ product.name }}
+                  </span>
+                  <span class="block text-[11px] capitalize text-ink-500/45 dark:text-alice-700/40">
+                    {{ products.categoryLabel(product.category) }}
+                  </span>
+                </span>
+                <span class="shrink-0 text-sm font-extrabold text-ink-500 dark:text-white">
+                  {{ formatPrice(product.price) }}
+                </span>
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="mt-3 w-full rounded-xl bg-ocean-500/5 py-2.5 text-xs font-bold text-ocean-600 transition hover:bg-ocean-500/10 dark:bg-white/5 dark:text-horizon-400 dark:hover:bg-white/10"
+            (click)="submitSearch()"
+          >
+            Ver todos los resultados
+          </button>
+        } @else if (searchTerm().trim().length >= 2) {
+          <div class="mt-4 rounded-xl bg-alice-500/60 px-4 py-5 text-center dark:bg-white/5">
+            <p class="text-sm font-bold text-ink-500 dark:text-white">Sin resultados para “{{ searchTerm() }}”</p>
+            <p class="mt-1 text-xs text-ink-500/50 dark:text-alice-700/45">
+              Prueba con “lino”, “denim” o el nombre de una prenda.
+            </p>
+          </div>
+        } @else {
+          <div class="mt-4">
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink-500/40 dark:text-alice-700/35">
+              Búsquedas populares
+            </p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              @for (term of popularSearches; track term) {
+                <button type="button" class="chip" (click)="useTerm(term)">{{ term }}</button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Menú móvil -->
+    @if (mobileOpen()) {
+      <div
+        class="absolute left-0 right-0 top-[calc(100%+0.6rem)] z-50 animate-scale-in rounded-2xl border border-ink-500/10 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-ink-400 lg:hidden"
+      >
+        <div class="relative mb-4">
+          <svg
+            class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500/40 dark:text-alice-700/35"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            class="field pl-11"
+            placeholder="Buscar en MAREA…"
+            [ngModel]="searchTerm()"
+            (ngModelChange)="onSearchInput($event)"
+            [ngModelOptions]="{ standalone: true }"
+            (keydown.enter)="submitSearch()"
+          />
+        </div>
+
+        <nav class="grid gap-0.5" aria-label="Navegación móvil">
+          @for (link of allLinks; track link.href) {
+            <a
+              [href]="link.href"
+              class="rounded-xl px-3 py-2.5 text-sm font-bold text-ink-500/75 transition hover:bg-ocean-500/5 hover:text-ocean-600 dark:text-alice-700/70 dark:hover:bg-white/5 dark:hover:text-horizon-400"
+              (click)="mobileOpen.set(false)"
+            >
+              {{ link.label }}
+            </a>
+          }
+        </nav>
+
+        <div class="mt-4 border-t border-ink-500/[0.07] pt-4 dark:border-white/10">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink-500/40 dark:text-alice-700/35">
+            Categorías
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            @for (category of products.categories; track category.id) {
+              <button type="button" class="chip" (click)="selectCategory(category.id)">
+                {{ category.label }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <button type="button" class="btn-outline justify-center px-3 py-2.5 text-xs" (click)="theme.toggle()">
+            @if (theme.theme() === 'dark') {
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="4" />
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+              Modo claro
+            } @else {
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z" />
+              </svg>
+              Modo oscuro
+            }
+          </button>
+          <button type="button" class="btn-dark justify-center px-3 py-2.5 text-xs" (click)="openAuth()">
+            Mi cuenta
+          </button>
+        </div>
+      </div>
+    }
+  </nav>
+</div>
+
+<app-auth-modal [open]="authOpen()" (closed)="closeAuth()" />

@@ -1,0 +1,135 @@
+<section
+  id="inicio"
+  class="relative isolate h-[86svh] min-h-[600px] max-h-[860px] overflow-hidden bg-ink-500"
+  (mouseenter)="pause()"
+  (mouseleave)="resume()"
+  aria-roledescription="carrusel"
+  aria-label="Colección destacada"
+>
+  @for (slide of slides; track slide.image; let i = $index) {
+    <div
+      class="absolute inset-0 transition-opacity duration-[1200ms] ease-out"
+      [class.opacity-100]="i === index()"
+      [class.opacity-0]="i !== index()"
+      [class.pointer-events-none]="i !== index()"
+      [attr.aria-hidden]="i !== index()"
+    >
+      <img
+        [src]="slide.image"
+        [alt]="slide.title + ' ' + slide.highlight"
+        class="h-full w-full object-cover"
+        [class.animate-kenburns]="i === index()"
+        [loading]="i === 0 ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-ink-500/90 via-ink-500/55 to-ink-500/10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-ink-500 via-ink-500/10 to-transparent"></div>
+      <div class="absolute inset-0 grain opacity-[0.12]"></div>
+
+      <div class="container-page absolute inset-0 z-10 flex flex-col justify-end pb-24 sm:pb-28 lg:pb-32">
+        <div class="max-w-2xl text-white" [class.animate-fade-up]="i === index()">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.22em] text-white/90 backdrop-blur"
+          >
+            <span class="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-horizon-400"></span>
+            {{ slide.eyebrow }}
+          </span>
+
+          <h1
+            class="mt-5 font-display text-[2.9rem] font-light leading-[0.95] tracking-[-0.02em] text-white sm:text-6xl lg:text-7xl xl:text-[5.4rem]"
+          >
+            {{ slide.title }}
+            <em class="font-light not-italic text-horizon-400">{{ slide.highlight }}</em>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+            {{ slide.text }}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#tienda"
+              (click)="selectCategory(slide.category)"
+              class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-ink-500 shadow-xl shadow-ink-500/30 transition-all duration-300 hover:bg-horizon-400 active:scale-[0.98]"
+            >
+              {{ slide.cta }}
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a
+              href="#nosotros"
+              class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition-all duration-300 hover:border-white/40 hover:bg-white/20 active:scale-[0.98]"
+            >
+              {{ slide.secondary }}
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/60">
+            <span class="flex items-center gap-1.5">
+              <span class="flex text-amber-400">
+                @for (star of [1, 2, 3, 4, 5]; track star) {
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.57 4.84h5.09c.97 0 1.37 1.24.59 1.81l-4.12 2.99 1.57 4.84c.3.92-.75 1.69-1.54 1.12l-4.12-3-4.12 3c-.79.57-1.84-.2-1.54-1.12l1.57-4.84-4.12-3c-.78-.57-.38-1.8.59-1.8h5.09L9.05 2.93Z"
+                    />
+                  </svg>
+                }
+              </span>
+              4.9/5 · +12.000 clientes
+            </span>
+            <span class="hidden h-3 w-px bg-white/20 sm:block"></span>
+            <span>Envío gratis desde $250.000</span>
+            <span class="hidden h-3 w-px bg-white/20 sm:block"></span>
+            <span>Devoluciones en 30 días</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Controles -->
+  <div class="absolute inset-x-0 bottom-0 z-20">
+    <div class="container-page flex items-center justify-between gap-4 pb-5">
+      <div class="flex items-center gap-2">
+        @for (slide of slides; track slide.image; let i = $index) {
+          <button
+            type="button"
+            class="h-1 rounded-full transition-all duration-500"
+            [class]="i === index() ? 'w-10 bg-white' : 'w-5 bg-white/35 hover:bg-white/60'"
+            [attr.aria-label]="'Ir a la diapositiva ' + (i + 1)"
+            [attr.aria-current]="i === index()"
+            (click)="goTo(i)"
+          ></button>
+        }
+        <span class="ml-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/45">
+          {{ (index() + 1).toString().padStart(2, '0') }} / {{ slides.length.toString().padStart(2, '0') }}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition hover:bg-white/20"
+          aria-label="Diapositiva anterior"
+          (click)="prev()"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition hover:bg-white/20"
+          aria-label="Diapositiva siguiente"
+          (click)="next()"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

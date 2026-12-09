@@ -1,3 +1,437 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+
+  /* ink_black */
+  --color-ink: #071524;
+  --color-ink-100: #010407;
+  --color-ink-200: #03080e;
+  --color-ink-300: #040c14;
+  --color-ink-400: #05101b;
+  --color-ink-500: #071524;
+  --color-ink-600: #164270;
+  --color-ink-700: #2670bf;
+  --color-ink-800: #629fe0;
+  --color-ink-900: #b1cff0;
+
+  /* deep_space_blue */
+  --color-space: #0d2b48;
+  --color-space-100: #03090f;
+  --color-space-200: #05121d;
+  --color-space-300: #081b2c;
+  --color-space-400: #0b233b;
+  --color-space-500: #0d2b48;
+  --color-space-600: #1b5891;
+  --color-space-700: #2883d8;
+  --color-space-800: #70ace5;
+  --color-space-900: #b7d6f2;
+
+  /* yale_blue */
+  --color-yale: #14406d;
+  --color-yale-100: #040d16;
+  --color-yale-200: #08192b;
+  --color-yale-300: #0c2641;
+  --color-yale-400: #103356;
+  --color-yale-500: #14406d;
+  --color-yale-600: #2066ac;
+  --color-yale-700: #3d8cdb;
+  --color-yale-800: #7eb2e7;
+  --color-yale-900: #bed9f3;
+
+  /* baltic_blue */
+  --color-baltic: #1b5691;
+  --color-baltic-100: #05111d;
+  --color-baltic-200: #0b233b;
+  --color-baltic-300: #103458;
+  --color-baltic-400: #164575;
+  --color-baltic-500: #1b5691;
+  --color-baltic-600: #2578cb;
+  --color-baltic-700: #549ae0;
+  --color-baltic-800: #8dbcea;
+  --color-baltic-900: #c6ddf5;
+
+  /* ocean_deep */
+  --color-ocean: #216bb5;
+  --color-ocean-100: #071524;
+  --color-ocean-200: #0d2b48;
+  --color-ocean-300: #14406d;
+  --color-ocean-400: #1b5691;
+  --color-ocean-500: #216bb5;
+  --color-ocean-600: #3789da;
+  --color-ocean-700: #69a6e3;
+  --color-ocean-800: #9bc4ed;
+  --color-ocean-900: #cde1f6;
+
+  /* brilliant_azure */
+  --color-azure: #3789da;
+  --color-azure-100: #091c2f;
+  --color-azure-200: #11375d;
+  --color-azure-300: #1a538c;
+  --color-azure-400: #226eba;
+  --color-azure-500: #3789da;
+  --color-azure-600: #60a1e2;
+  --color-azure-700: #88b9e9;
+  --color-azure-800: #b0d0f0;
+  --color-azure-900: #d7e8f8;
+
+  /* cool_horizon */
+  --color-horizon: #69a6e3;
+  --color-horizon-100: #0a2138;
+  --color-horizon-200: #154270;
+  --color-horizon-300: #1f63a8;
+  --color-horizon-400: #3085d9;
+  --color-horizon-500: #69a6e3;
+  --color-horizon-600: #86b8e9;
+  --color-horizon-700: #a5c9ee;
+  --color-horizon-800: #c3dbf4;
+  --color-horizon-900: #e1edf9;
+
+  /* baby_blue_ice */
+  --color-ice: #9bc4ed;
+  --color-ice-100: #0c2742;
+  --color-ice-200: #184f85;
+  --color-ice-300: #2576c7;
+  --color-ice-400: #5a9de1;
+  --color-ice-500: #9bc4ed;
+  --color-ice-600: #b0d0f0;
+  --color-ice-700: #c4dcf4;
+  --color-ice-800: #d7e8f8;
+  --color-ice-900: #ebf3fb;
+
+  /* pale_sky */
+  --color-pale: #cde1f6;
+  --color-pale-100: #0e2c4c;
+  --color-pale-200: #1c5898;
+  --color-pale-300: #3484da;
+  --color-pale-400: #7fb2e8;
+  --color-pale-500: #cde1f6;
+  --color-pale-600: #d6e6f7;
+  --color-pale-700: #e0ecf9;
+  --color-pale-800: #eaf2fb;
+  --color-pale-900: #f5f9fd;
+
+  /* alice_blue */
+  --color-alice: #e6f0fa;
+  --color-alice-100: #103050;
+  --color-alice-200: #2060a0;
+  --color-alice-300: #4590da;
+  --color-alice-400: #95c0ea;
+  --color-alice-500: #e6f0fa;
+  --color-alice-600: #ebf3fb;
+  --color-alice-700: #f0f6fc;
+  --color-alice-800: #f5f9fd;
+  --color-alice-900: #fafcfe;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.45s ease both;
+  --animate-scale-in: scale-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-toast-in: toast-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-kenburns: kenburns 14s ease-out both;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 3.5s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-alice-900 font-sans text-ink-500 antialiased;
+  }
+
+  html.dark body {
+    @apply bg-ink-200 text-alice-700;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    @apply bg-azure-500/25 text-ink-500;
+  }
+
+  html.dark ::selection {
+    @apply bg-horizon-500/35 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-ocean-500) 28%, transparent);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--color-ocean-500) 48%, transparent);
+    background-clip: padding-box;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-azure-500);
+    outline-offset: 3px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.22em] text-ocean-500 dark:text-horizon-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ocean-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-ocean-500/25 transition-all duration-300 hover:bg-ocean-600 hover:shadow-xl hover:shadow-ocean-500/35 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-ink-500/20 transition-all duration-300 hover:bg-ink-600 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 dark:bg-white dark:text-ink-500 dark:hover:bg-alice-600;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-500/15 bg-white/70 px-6 py-3 text-sm font-bold text-ink-500 backdrop-blur transition-all duration-300 hover:border-ocean-500/50 hover:bg-white hover:text-ocean-600 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 dark:border-white/15 dark:bg-white/5 dark:text-alice-700 dark:hover:border-horizon-500/50 dark:hover:bg-white/10 dark:hover:text-white;
+  }
+
+  .btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ocean-500/10 px-5 py-2.5 text-sm font-bold text-ocean-600 transition-all duration-300 hover:bg-ocean-500/15 active:scale-[0.98] dark:bg-horizon-500/10 dark:text-horizon-400 dark:hover:bg-horizon-500/20;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-transparent text-ink-500/70 transition-all duration-300 hover:border-ink-500/10 hover:bg-ink-500/5 hover:text-ocean-600 dark:text-alice-700/70 dark:hover:border-white/10 dark:hover:bg-white/5 dark:hover:text-white;
+  }
+
+  .chip {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-ink-500/10 bg-white px-4 py-2 text-xs font-bold text-ink-500/70 transition-all duration-300 hover:border-ocean-500/30 hover:text-ocean-600 dark:border-white/10 dark:bg-white/5 dark:text-alice-700/70 dark:hover:border-horizon-500/30 dark:hover:text-horizon-400;
+  }
+
+  .field-label {
+    @apply mb-2 block text-xs font-bold uppercase tracking-[0.12em] text-ink-500/60 dark:text-alice-700/55;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink-500/10 bg-white px-4 py-3 text-sm font-medium text-ink-500 shadow-sm transition duration-300 placeholder:text-ink-500/35 focus:border-ocean-500/60 focus:ring-4 focus:ring-ocean-500/10 dark:border-white/10 dark:bg-ink-300 dark:text-alice-700 dark:placeholder:text-alice-700/30 dark:focus:border-horizon-500/60 dark:focus:ring-horizon-500/10;
+  }
+
+  .surface {
+    @apply rounded-3xl border border-ink-500/[0.07] bg-white shadow-[0_24px_70px_-38px_rgba(7,21,36,0.35)] dark:border-white/[0.07] dark:bg-ink-400/60;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-sm font-bold text-ink-500 transition-colors hover:text-ocean-600 dark:text-alice-700 dark:hover:text-horizon-400;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .grain {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.6px, transparent 0.6px);
+    background-size: 4px 4px;
+  }
+}
+
+/* Galería de imágenes al pasar el cursor sobre la tarjeta de producto */
+.hover-gallery {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-alice-500);
+}
+
+.hover-gallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-gallery img:first-child {
+  opacity: 1;
+}
+
+.hover-gallery:hover img {
+  transform: scale(1.05);
+  animation: gallery-cycle 9s infinite;
+}
+
+.hover-gallery:hover img:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.hover-gallery:hover img:nth-child(2) {
+  animation-delay: 3s;
+}
+
+.hover-gallery:hover img:nth-child(3) {
+  animation-delay: 6s;
+}
+
+.hover-gallery:hover img:nth-child(4) {
+  animation-delay: 9s;
+}
+
+@keyframes gallery-cycle {
+  0%,
+  26% {
+    opacity: 1;
+  }
+  33%,
+  93% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Mapa en modo oscuro */
+.dark .map-frame {
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.7) contrast(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,59 +1,65 @@
-# MiTienda
+# MAREA Atelier — Ecommerce de moda
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Frontend de tienda de ropa construido con Angular 22, signals y Tailwind CSS 4. Incluye modo claro/oscuro, carrito persistente y checkout simulado.
 
-## Development server
+## Requisitos
 
-To start a local development server, run:
+- Node.js 20+ (probado con Node 24)
+- npm 11+
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Desarrollo
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+La app queda disponible en `http://localhost:4200/`.
+
+## Build de producción
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+Los archivos se generan en `dist/Mi-Tienda/browser/`.
 
-To build the project run:
+## Pruebas
 
 ```bash
-ng build
+npm test -- --watch=false
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Funcionalidades
 
-## Running unit tests
+- **Inicio**: hero con carrusel automático (pausa al pasar el cursor), franja de beneficios y valores.
+- **Catálogo**: 15 productos, búsqueda en vivo, filtros por categoría, talla, precio máximo y novedades, orden por precio/valoración.
+- **Tarjetas de producto**: galería de imágenes con transición al hover, badges, colores y compra rápida.
+- **Detalle (vista rápida)**: selector de color y talla, cantidad, guía de tallas, añadir al carrito.
+- **Carrito**: panel lateral, persistencia en `localStorage` (`marea-cart`), progreso a envío gratis y checkout simulado.
+- **Cuenta**: modal de inicio de sesión / registro (demo, sin backend).
+- **Opiniones**: resumen de valoraciones, distribución por estrellas y reseñas verificadas.
+- **Contacto**: formulario reactivo con validación y confirmación, canales directos y mapa del atelier.
+- **Footer**: navegación, newsletter con validación, redes sociales, mapa de Parque 93 y medios de pago.
+- **Experiencia**: modo claro/oscuro persistente (`marea-theme`), notificaciones toast, volver arriba, navegación móvil y soporte de movimiento reducido.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Estructura
 
-```bash
-ng test
+```
+src/app/
+├── core/
+│   ├── data/          # catálogo, slides y reseñas
+│   ├── models/        # tipos de producto y filtros
+│   ├── services/      # carrito, tienda, tema, toasts, productos
+│   └── utils/         # formato de precios COP
+├── features/home/
+│   ├── home.component.*
+│   └── sections/      # hero, catálogo, editorial, opiniones, contacto
+└── shared/            # header, footer, tarjeta, modales, carrito, toast
 ```
 
-## Running end-to-end tests
+## Notas
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Precios en COP con `Intl.NumberFormat('es-CO')`; envío gratis desde `$250.000`.
+- Las imágenes provienen de Unsplash y los mapas de Google Maps Embed.
+- El pago y la autenticación son demostrativos: no se envía información a ningún servidor.
