@@ -36,17 +36,6 @@ jobs:
       - name: Add SPA fallback
         run: cp dist/Mi-Tienda/browser/index.html dist/Mi-Tienda/browser/404.html
 
-      - name: Ensure Pages builds from GitHub Actions
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          current=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type' 2>/dev/null || echo "none")
-          if [ "$current" = "none" ]; then
-            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
-          elif [ "$current" != "workflow" ]; then
-            gh api -X PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
-          fi
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
