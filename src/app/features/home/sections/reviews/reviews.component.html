@@ -38,7 +38,15 @@
       </div>
 
       <!-- Carrusel de opiniones -->
-      <div class="relative min-w-0">
+      <div
+        class="relative min-w-0"
+        (mouseenter)="pause()"
+        (mouseleave)="resume()"
+        (focusin)="pause()"
+        (focusout)="resume()"
+        (touchstart)="pause()"
+        (touchend)="resume()"
+      >
         <div class="mb-5 flex items-center justify-between gap-4">
           <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-ink-500/40 dark:text-alice-700/35">
             Lo que dicen nuestras clientas
