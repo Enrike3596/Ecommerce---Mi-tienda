@@ -38,9 +38,9 @@ npm test -- --watch=false
 - **Detalle (vista rápida)**: selector de color y talla, cantidad, guía de tallas, añadir al carrito.
 - **Carrito**: panel lateral, persistencia en `localStorage` (`marea-cart`), progreso a envío gratis y checkout simulado.
 - **Cuenta**: modal de inicio de sesión / registro (demo, sin backend).
-- **Opiniones**: carrusel de reseñas verificadas con avance automático cada 5 s, flechas e indicadores.
+- **Opiniones**: carrusel de reseñas verificadas con avance automático cada 5 s, flechas, indicadores y tarjetas de altura uniforme.
 - **Contacto**: formulario reactivo con validación y confirmación y mapa del atelier.
-- **Footer**: navegación, newsletter con validación, redes sociales, mapa de Parque 93 y medios de pago.
+- **Footer**: navegación, newsletter con validación, redes sociales, mapa de Parque 93 y logos de pago (Visa, Mastercard, PSE, Nequi y Efecty).
 - **Experiencia**: botón flotante de WhatsApp, modo claro/oscuro persistente (`marea-theme`), notificaciones toast, volver arriba, navegación móvil y soporte de movimiento reducido.
 
 ## Estructura
