@@ -15,7 +15,7 @@ export class HomeComponent {
     {
       icon: 'truck',
       title: 'Envío gratis',
-      text: 'En compras superiores a $250.000',
+      text: 'En compras superiores a $500.000',
     },
     {
       icon: 'return',
