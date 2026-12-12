@@ -11,6 +11,14 @@ Frontend de tienda de ropa construido con Angular 22, signals y Tailwind CSS 4. 
 
 ```bash
 npm install
+npx ng serve
+```
+
+`ng serve` inicia el servidor de desarrollo de Angular y recompila la aplicación al detectar cambios. Se ejecuta con `npx` para usar la CLI instalada en el proyecto; no hace falta instalar `ng` globalmente.
+
+También puedes iniciar el servidor con el script equivalente:
+
+```bash
 npm start
 ```
 
