@@ -1,0 +1,345 @@
+@if (cart.checkoutOpen()) {
+  <div
+    class="fixed inset-0 z-[130] flex animate-fade-in items-end justify-center bg-ink-500/65 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-title"
+    (click)="close()"
+  >
+    <div
+      class="relative flex max-h-[94dvh] w-full max-w-[34rem] animate-scale-in flex-col overflow-hidden rounded-t-[2rem] bg-white shadow-2xl dark:bg-ink-400 sm:max-h-[90dvh] sm:rounded-[1.75rem]"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="icon-btn absolute right-3 top-3 z-10 bg-white/70 backdrop-blur dark:bg-white/10"
+        aria-label="Cerrar"
+        (click)="close()"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+
+      @if (confirmed(); as order) {
+        <div class="flex flex-col gap-5 overflow-y-auto px-6 pb-6 pt-12 sm:px-8">
+          <div class="flex flex-col items-center gap-2 text-center">
+            <span
+              class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"
+            >
+              <svg
+                class="h-8 w-8"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            </span>
+            <p class="eyebrow">Pedido recibido</p>
+            <h2 id="checkout-title" class="font-display text-2xl text-ink-500 dark:text-white">
+              ¡Gracias, {{ order.name.split(' ')[0] }}!
+            </h2>
+            <p class="text-sm leading-relaxed text-ink-500/55 dark:text-alice-700/55">
+              Registramos tu pedido
+              <strong class="text-ink-500 dark:text-white">#{{ order.reference }}</strong
+              >. Te contactaremos al teléfono {{ order.phone }} para coordinar el pago y la entrega.
+            </p>
+          </div>
+
+          <dl
+            class="flex flex-col gap-2 rounded-2xl border border-ink-500/[0.07] bg-alice-900/70 p-4 text-sm dark:border-white/[0.07] dark:bg-white/[0.03]"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-ink-500/60 dark:text-alice-700/55">Subtotal</dt>
+              <dd class="font-semibold tabular-nums">{{ formatPrice(order.subtotal) }}</dd>
+            </div>
+            @if (order.discount > 0) {
+              <div
+                class="flex items-center justify-between gap-3 text-emerald-600 dark:text-emerald-400"
+              >
+                <dt class="font-semibold">Descuento {{ discountPercent }}%</dt>
+                <dd class="font-semibold tabular-nums">−{{ formatPrice(order.discount) }}</dd>
+              </div>
+            }
+            <div class="flex items-center justify-between gap-3">
+              <dt class="text-ink-500/60 dark:text-alice-700/55">Envío</dt>
+              <dd class="font-semibold tabular-nums">
+                {{ order.shipping === 0 ? 'Gratis' : formatPrice(order.shipping) }}
+              </dd>
+            </div>
+            <div
+              class="flex items-center justify-between gap-3 border-t border-ink-500/[0.07] pt-2 text-base font-bold dark:border-white/[0.07]"
+            >
+              <dt>Total</dt>
+              <dd class="tabular-nums">{{ formatPrice(order.total) }}</dd>
+            </div>
+          </dl>
+
+          <button type="button" class="btn-primary w-full" (click)="continueShopping()">
+            Seguir comprando
+          </button>
+        </div>
+      } @else {
+        <div class="overflow-y-auto px-6 pb-6 pt-10 sm:px-8">
+          <div class="flex flex-col gap-1">
+            <p class="eyebrow">Último paso</p>
+            <h2 id="checkout-title" class="font-display text-2xl text-ink-500 dark:text-white">
+              Confirma tus datos
+            </h2>
+            <p class="text-sm leading-relaxed text-ink-500/55 dark:text-alice-700/55">
+              Revisa tu información y elige cómo quieres pagar. También puedes confirmar tu pedido
+              directamente por WhatsApp.
+            </p>
+          </div>
+
+          <form
+            class="mt-5 flex flex-col gap-4"
+            [formGroup]="form"
+            (ngSubmit)="submit()"
+            novalidate
+          >
+            <div>
+              <label class="field-label" for="checkout-name">Nombre completo</label>
+              <input
+                id="checkout-name"
+                type="text"
+                formControlName="name"
+                class="field"
+                [class.border-rose-400]="invalid('name')"
+                placeholder="Tu nombre"
+                autocomplete="name"
+              />
+              @if (invalid('name')) {
+                <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                  Escribe tu nombre completo.
+                </p>
+              }
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="field-label" for="checkout-email">Correo electrónico</label>
+                <input
+                  id="checkout-email"
+                  type="email"
+                  formControlName="email"
+                  class="field"
+                  [class.border-rose-400]="invalid('email')"
+                  placeholder="tucorreo@ejemplo.com"
+                  autocomplete="email"
+                />
+                @if (invalid('email')) {
+                  <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                    Ingresa un correo válido.
+                  </p>
+                }
+              </div>
+
+              <div>
+                <label class="field-label" for="checkout-phone">Teléfono</label>
+                <input
+                  id="checkout-phone"
+                  type="tel"
+                  formControlName="phone"
+                  class="field"
+                  [class.border-rose-400]="invalid('phone')"
+                  placeholder="300 123 4567"
+                  autocomplete="tel"
+                />
+                @if (invalid('phone')) {
+                  <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                    Ingresa un teléfono de contacto.
+                  </p>
+                }
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="checkout-address">Dirección de entrega</label>
+              <input
+                id="checkout-address"
+                type="text"
+                formControlName="address"
+                class="field"
+                [class.border-rose-400]="invalid('address')"
+                placeholder="Calle 93 # 12-34, Bogotá"
+                autocomplete="street-address"
+              />
+              @if (invalid('address')) {
+                <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                  Escribe una dirección de entrega.
+                </p>
+              }
+            </div>
+
+            <fieldset>
+              <legend class="field-label">Método de pago</legend>
+              <div class="grid gap-2">
+                @for (method of paymentMethods; track method.value) {
+                  <label [class]="paymentCardClass(method.value)">
+                    <input
+                      type="radio"
+                      formControlName="paymentMethod"
+                      [value]="method.value"
+                      class="sr-only"
+                    />
+                    <span [class]="radioClass(method.value)">
+                      @if (paymentSelected(method.value)) {
+                        <span class="h-2 w-2 rounded-full bg-ocean-500"></span>
+                      }
+                    </span>
+                    <span class="min-w-0">
+                      <span class="block text-sm font-bold text-ink-500 dark:text-white">
+                        {{ method.label }}
+                      </span>
+                      <span
+                        class="mt-0.5 block text-[11px] leading-relaxed text-ink-500/50 dark:text-alice-700/50"
+                      >
+                        {{ method.hint }}
+                      </span>
+                    </span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+
+            <div
+              class="rounded-2xl border border-ink-500/[0.07] bg-alice-900/70 p-4 dark:border-white/[0.07] dark:bg-white/[0.03]"
+            >
+              <p
+                class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-500/45 dark:text-alice-700/40"
+              >
+                Resumen del pedido
+              </p>
+
+              <ul class="mt-3 space-y-2.5">
+                @for (item of cart.items(); track item.key) {
+                  <li class="flex items-center gap-2.5 text-sm">
+                    <img
+                      [src]="item.image"
+                      [alt]="item.name"
+                      class="h-11 w-9 shrink-0 rounded-lg object-cover"
+                      loading="lazy"
+                    />
+                    <span class="min-w-0 flex-1">
+                      <span class="block truncate font-bold text-ink-500 dark:text-white">
+                        {{ item.quantity }} × {{ item.name }}
+                      </span>
+                      <span class="block text-[11px] text-ink-500/45 dark:text-alice-700/40">
+                        {{ item.size }} · {{ item.color }}
+                      </span>
+                    </span>
+                    <span class="shrink-0 font-semibold tabular-nums text-ink-500 dark:text-white">
+                      {{ formatPrice(item.price * item.quantity) }}
+                    </span>
+                  </li>
+                }
+              </ul>
+
+              <dl
+                class="mt-3 flex flex-col gap-2 border-t border-ink-500/[0.07] pt-3 text-sm dark:border-white/[0.07]"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <dt class="text-ink-500/60 dark:text-alice-700/55">Subtotal</dt>
+                  <dd class="font-semibold tabular-nums">{{ formatPrice(cart.subtotal()) }}</dd>
+                </div>
+                @if (cart.hasDiscount()) {
+                  <div
+                    class="flex items-center justify-between gap-3 text-emerald-600 dark:text-emerald-400"
+                  >
+                    <dt class="font-semibold">Descuento {{ discountPercent }}%</dt>
+                    <dd class="font-semibold tabular-nums">−{{ formatPrice(cart.discount()) }}</dd>
+                  </div>
+                }
+                <div class="flex items-center justify-between gap-3">
+                  <dt class="text-ink-500/60 dark:text-alice-700/55">Envío</dt>
+                  <dd class="font-semibold tabular-nums">
+                    {{ cart.shipping() === 0 ? 'Gratis' : formatPrice(cart.shipping()) }}
+                  </dd>
+                </div>
+                <div
+                  class="flex items-center justify-between gap-3 border-t border-ink-500/[0.07] pt-2 text-base font-bold dark:border-white/[0.07]"
+                >
+                  <dt>Total</dt>
+                  <dd class="tabular-nums">{{ formatPrice(cart.total()) }}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-primary w-full"
+              [disabled]="submitting() || cart.items().length === 0"
+            >
+              @if (submitting()) {
+                <svg
+                  class="h-4 w-4 animate-spin"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  />
+                  <path
+                    class="opacity-90"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z"
+                  />
+                </svg>
+                Registrando pedido…
+              } @else {
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="11" width="14" height="9" rx="2" />
+                  <path stroke-linecap="round" d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+                Confirmar pedido
+              }
+            </button>
+
+            <div class="flex items-center gap-3">
+              <span class="h-px flex-1 bg-ink-500/10 dark:bg-white/10"></span>
+              <span
+                class="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-500/35 dark:text-alice-700/30"
+              >
+                o confirma por
+              </span>
+              <span class="h-px flex-1 bg-ink-500/10 dark:bg-white/10"></span>
+            </div>
+
+            <button type="button" class="btn-outline w-full" (click)="orderViaWhatsApp()">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3.2-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"
+                />
+              </svg>
+              Confirmar por WhatsApp
+            </button>
+
+            <p
+              class="text-center text-[11px] leading-relaxed text-ink-500/40 dark:text-alice-700/35"
+            >
+              Abriremos WhatsApp con el resumen de tu pedido listo para enviar. No se cobra nada en
+              este paso.
+            </p>
+          </form>
+        </div>
+      }
+    </div>
+  </div>
+}

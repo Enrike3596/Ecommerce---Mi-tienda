@@ -15,6 +15,7 @@ export class CartService {
   private readonly _items = signal<CartItem[]>(this.restore());
   readonly items = this._items.asReadonly();
   readonly isOpen = signal(false);
+  readonly checkoutOpen = signal(false);
 
   readonly count = computed(() =>
     this._items().reduce((total, item) => total + item.quantity, 0),
@@ -117,6 +118,17 @@ export class CartService {
 
   toggle(): void {
     this.isOpen.update((open) => !open);
+  }
+
+  /** Abre el modal de finalización de compra si hay productos en el carrito. */
+  openCheckout(): void {
+    if (!this._items().length) return;
+    this.isOpen.set(false);
+    this.checkoutOpen.set(true);
+  }
+
+  closeCheckout(): void {
+    this.checkoutOpen.set(false);
   }
 
   private persist(): void {
