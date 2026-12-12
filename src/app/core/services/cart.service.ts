@@ -2,7 +2,13 @@ import { computed, Injectable, signal } from '@angular/core';
 import { CartItem, Product } from '../models/product.model';
 
 const STORAGE_KEY = 'marea-cart';
-export const FREE_SHIPPING_THRESHOLD = 250000;
+
+/** Compra mínima para obtener descuento y envío gratis. */
+export const DISCOUNT_THRESHOLD = 500000;
+/** Porcentaje de descuento aplicado sobre el subtotal. */
+export const DISCOUNT_RATE = 0.1;
+/** Costo de envío cuando no se alcanza la compra mínima. */
+export const SHIPPING_COST = 15000;
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
@@ -18,12 +24,27 @@ export class CartService {
     this._items().reduce((total, item) => total + item.price * item.quantity, 0),
   );
 
-  readonly remainingForFreeShipping = computed(() =>
-    Math.max(0, FREE_SHIPPING_THRESHOLD - this.subtotal()),
+  readonly hasDiscount = computed(() => this.subtotal() >= DISCOUNT_THRESHOLD);
+
+  readonly discount = computed(() =>
+    this.hasDiscount() ? Math.round(this.subtotal() * DISCOUNT_RATE) : 0,
   );
 
-  readonly shippingProgress = computed(() =>
-    Math.min(100, (this.subtotal() / FREE_SHIPPING_THRESHOLD) * 100),
+  readonly shipping = computed(() => {
+    if (!this._items().length) return 0;
+    return this.hasDiscount() ? 0 : SHIPPING_COST;
+  });
+
+  readonly total = computed(() =>
+    Math.max(0, this.subtotal() - this.discount() + this.shipping()),
+  );
+
+  readonly remainingForDiscount = computed(() =>
+    Math.max(0, DISCOUNT_THRESHOLD - this.subtotal()),
+  );
+
+  readonly discountProgress = computed(() =>
+    Math.min(100, (this.subtotal() / DISCOUNT_THRESHOLD) * 100),
   );
 
   add(product: Product, size: string, color: string, quantity = 1): void {

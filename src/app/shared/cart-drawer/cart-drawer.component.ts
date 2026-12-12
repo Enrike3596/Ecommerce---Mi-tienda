@@ -1,5 +1,5 @@
 import { Component, effect, HostListener, inject, signal } from '@angular/core';
-import { CartService } from '../../core/services/cart.service';
+import { CartService, DISCOUNT_RATE } from '../../core/services/cart.service';
 import { ToastService } from '../../core/services/toast.service';
 import { formatPrice } from '../../core/utils/format';
 
@@ -12,6 +12,7 @@ export class CartDrawerComponent {
   private readonly toast = inject(ToastService);
 
   protected readonly checkingOut = signal(false);
+  protected readonly discountPercent = Math.round(DISCOUNT_RATE * 100);
   protected readonly formatPrice = formatPrice;
 
   constructor() {

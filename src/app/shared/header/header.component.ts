@@ -28,7 +28,7 @@ export class HeaderComponent {
   protected readonly results = computed(() => this.products.search(this.searchTerm(), 5));
 
   protected readonly announcements = [
-    'Envío gratis en pedidos superiores a $250.000',
+    'Envío gratis en pedidos superiores a $500.000',
     'Nueva colección SS26 · series limitadas',
     'Devoluciones sin costo durante 30 días',
     'Pago seguro · cuotas sin interés',

@@ -44,12 +44,12 @@ npm test -- --watch=false
 - **Catálogo**: 15 productos, búsqueda en vivo, filtros por categoría, talla, precio máximo y novedades, orden por precio/valoración.
 - **Tarjetas de producto**: galería de imágenes con transición al hover, badges, colores y compra rápida.
 - **Detalle (vista rápida)**: selector de color y talla, cantidad, guía de tallas, añadir al carrito.
-- **Carrito**: panel lateral, persistencia en `localStorage` (`marea-cart`), progreso a envío gratis y checkout simulado.
+- **Carrito**: panel lateral, persistencia en `localStorage` (`marea-cart`), descuento del 10 % y envío gratis desde `$500.000`, cobro de envío de `$15.000` por debajo del umbral y checkout simulado.
 - **Cuenta**: modal de inicio de sesión / registro (demo, sin backend).
-- **Opiniones**: resumen de valoraciones, distribución por estrellas y reseñas verificadas.
-- **Contacto**: formulario reactivo con validación y confirmación, canales directos y mapa del atelier.
-- **Footer**: navegación, newsletter con validación, redes sociales, mapa de Parque 93 y medios de pago.
-- **Experiencia**: modo claro/oscuro persistente (`marea-theme`), notificaciones toast, volver arriba, navegación móvil y soporte de movimiento reducido.
+- **Opiniones**: carrusel de reseñas verificadas con avance automático cada 5 s, flechas, indicadores y tarjetas de altura uniforme.
+- **Contacto**: formulario reactivo con validación y confirmación y mapa del atelier.
+- **Footer**: navegación, newsletter con validación, redes sociales, mapa de Parque 93 y logos de pago (Visa, Mastercard, PSE, Nequi y Efecty).
+- **Experiencia**: botón flotante de WhatsApp, modo claro/oscuro persistente (`marea-theme`), notificaciones toast, volver arriba, navegación móvil y soporte de movimiento reducido.
 
 ## Estructura
 
@@ -77,6 +77,6 @@ El sitio se publica automáticamente con el workflow `.github/workflows/deploy-p
 
 ## Notas
 
-- Precios en COP con `Intl.NumberFormat('es-CO')`; envío gratis desde `$250.000`.
+- Precios en COP con `Intl.NumberFormat('es-CO')`; 10 % de descuento y envío gratis desde `$500.000`; envío de `$15.000` en compras menores.
 - Las imágenes provienen de Unsplash y los mapas de Google Maps Embed.
 - El pago y la autenticación son demostrativos: no se envía información a ningún servidor.

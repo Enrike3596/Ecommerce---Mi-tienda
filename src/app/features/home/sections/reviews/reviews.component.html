@@ -2,7 +2,7 @@
   <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ocean-500/30 to-transparent"></div>
 
   <div class="container-page relative">
-    <div class="grid gap-12 lg:grid-cols-[0.85fr_1.5fr] lg:gap-16">
+    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.45fr] lg:items-center lg:gap-16">
       <!-- Resumen -->
       <div>
         <span class="eyebrow">
@@ -14,63 +14,79 @@
         >
           Historias que se <em class="font-light not-italic text-ocean-500 dark:text-horizon-400">repiten</em>.
         </h2>
-        <p class="mt-4 text-sm leading-relaxed text-ink-500/55 dark:text-alice-700/50">
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-ink-500/55 dark:text-alice-700/50">
           Más de 12.000 personas ya visten MAREA. Estas son algunas de sus palabras, sin filtros y
           con compra verificada.
         </p>
 
-        <div class="surface mt-8 p-6">
-          <div class="flex items-end gap-4">
-            <p class="font-display text-6xl leading-none text-ink-500 dark:text-white">4.9</p>
-            <div class="pb-1">
-              <app-rating-stars [value]="4.9" size="md" />
-              <p class="mt-1 text-xs text-ink-500/45 dark:text-alice-700/40">1.248 opiniones</p>
-            </div>
-          </div>
-
-          <div class="mt-6 space-y-2.5">
-            @for (row of distribution; track row.stars) {
-              <div class="flex items-center gap-3">
-                <span class="w-8 text-[11px] font-bold text-ink-500/50 dark:text-alice-700/45">
-                  {{ row.stars }}★
-                </span>
-                <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-500/10 dark:bg-white/10">
-                  <div
-                    class="h-full rounded-full bg-gradient-to-r from-ocean-500 to-horizon-500"
-                    [style.width.%]="row.percent"
-                  ></div>
-                </div>
-                <span class="w-8 text-right text-[11px] font-semibold text-ink-500/40 dark:text-alice-700/35">
-                  {{ row.percent }}%
-                </span>
-              </div>
-            }
-          </div>
-
-          <div
-            class="mt-6 flex items-center gap-2.5 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400"
-          >
-            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3Zm-2.5 9 2 2 4-4" />
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <button type="button" class="btn-outline justify-center" (click)="writeReview()">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
             </svg>
-            100% de las opiniones son de compras verificadas
+            Comparte tu experiencia
+          </button>
+
+          <div class="flex items-center gap-2 text-xs font-semibold text-ink-500/45 dark:text-alice-700/40">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            Reseñas de compras reales
+          </div>
+        </div>
+      </div>
+
+      <!-- Carrusel de opiniones -->
+      <div
+        class="relative min-w-0"
+        (mouseenter)="pause()"
+        (mouseleave)="resume()"
+        (focusin)="pause()"
+        (focusout)="resume()"
+        (touchstart)="pause()"
+        (touchend)="resume()"
+      >
+        <div class="mb-5 flex items-center justify-between gap-4">
+          <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-ink-500/40 dark:text-alice-700/35">
+            Lo que dicen nuestras clientas
+          </p>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-ink-500/10 bg-white/80 text-ink-500 shadow-sm backdrop-blur transition hover:border-ocean-500/40 hover:text-ocean-600 disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:border-horizon-500/40 dark:hover:text-horizon-400"
+              [disabled]="atStart()"
+              aria-label="Opiniones anteriores"
+              (click)="scroll(-1)"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 18 9 12l6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-ink-500/10 bg-white/80 text-ink-500 shadow-sm backdrop-blur transition hover:border-ocean-500/40 hover:text-ocean-600 disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:border-horizon-500/40 dark:hover:text-horizon-400"
+              [disabled]="atEnd()"
+              aria-label="Siguientes opiniones"
+              (click)="scroll(1)"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
           </div>
         </div>
 
-        <button type="button" class="btn-outline mt-4 w-full justify-center" (click)="writeReview()">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" />
-          </svg>
-          Comparte tu experiencia
-        </button>
-      </div>
-
-      <!-- Tarjetas -->
-      <div>
-        <div class="grid gap-4 sm:grid-cols-2">
-          @for (review of visibleReviews(); track review.id) {
+        <div
+          #track
+          class="no-scrollbar -mx-1 flex w-full min-w-0 snap-x snap-mandatory items-stretch gap-5 overflow-x-auto scroll-smooth px-1 pb-2"
+          (scroll)="onScroll()"
+        >
+          @for (review of reviews; track review.id; let i = $index) {
             <article
-              class="surface relative flex h-full flex-col p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_70px_-40px_rgba(33,107,181,0.5)]"
+              data-review
+              class="surface relative flex w-[88%] shrink-0 snap-start flex-col p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_70px_-40px_rgba(33,107,181,0.5)] sm:w-[calc(50%-0.625rem)] sm:p-6"
             >
               <svg
                 class="absolute right-5 top-4 h-9 w-9 text-ocean-500/10 dark:text-horizon-500/10"
@@ -116,7 +132,7 @@
                       </svg>
                     }
                   </p>
-                  <p class="text-[11px] text-ink-500/40 dark:text-alice-700/35">
+                  <p class="truncate text-[11px] text-ink-500/40 dark:text-alice-700/35">
                     {{ review.location }} · Cliente verificado
                   </p>
                 </div>
@@ -125,19 +141,23 @@
           }
         </div>
 
-        <button type="button" class="btn-soft mt-6" (click)="toggleAll()">
-          {{ showAll() ? 'Ver menos opiniones' : 'Ver las ' + reviews.length + ' opiniones' }}
-          <svg
-            class="h-4 w-4 transition-transform duration-300"
-            [class.rotate-180]="showAll()"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
+        <!-- Paginación -->
+        <div class="mt-5 flex items-center justify-center gap-1.5">
+          @for (page of pages(); track page) {
+            <button
+              type="button"
+              class="h-1.5 rounded-full transition-all duration-300"
+              [class]="
+                active() === page
+                  ? 'w-7 bg-ocean-500 dark:bg-horizon-400'
+                  : 'w-1.5 bg-ink-500/15 hover:bg-ink-500/30 dark:bg-white/20 dark:hover:bg-white/40'
+              "
+              [attr.aria-label]="'Ir a la opinión ' + (page + 1)"
+              [attr.aria-current]="active() === page"
+              (click)="goTo(page)"
+            ></button>
+          }
+        </div>
       </div>
     </div>
   </div>

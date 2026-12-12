@@ -14,6 +14,14 @@ export class FooterComponent {
   protected readonly year = new Date().getFullYear();
   protected readonly email = signal('');
 
+  protected readonly paymentMethods = [
+    { name: 'Visa', src: 'payments/visa.svg' },
+    { name: 'Mastercard', src: 'payments/mastercard.svg' },
+    { name: 'PSE', src: 'payments/pse.svg' },
+    { name: 'Nequi', src: 'payments/nequi.svg' },
+    { name: 'Efecty', src: 'payments/efecty.svg' },
+  ];
+
   protected readonly shopLinks: { label: string; category: CategoryId }[] = [
     { label: 'Novedades', category: 'mujer' },
     { label: 'Mujer', category: 'mujer' },

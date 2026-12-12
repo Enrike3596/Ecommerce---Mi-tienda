@@ -29,17 +29,6 @@
       }
     </div>
 
-    <span
-      class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold text-ink-500 shadow-sm backdrop-blur dark:bg-ink-500/85 dark:text-white"
-    >
-      <svg class="h-3 w-3 text-amber-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <path
-          d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.57 4.84h5.09c.97 0 1.37 1.24.59 1.81l-4.12 2.99 1.57 4.84c.3.92-.75 1.69-1.54 1.12l-4.12-3-4.12 3c-.79.57-1.84-.2-1.54-1.12l1.57-4.84-4.12-3c-.78-.57-.38-1.8.59-1.8h5.09L9.05 2.93Z"
-        />
-      </svg>
-      {{ product().rating.toFixed(1) }}
-    </span>
-
     <button
       type="button"
       (click)="quickView()"

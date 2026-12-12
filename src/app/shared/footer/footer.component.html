@@ -116,7 +116,8 @@
               aria-label="Suscribirme al newsletter"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4 20-7Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13" />
               </svg>
             </button>
           </div>
@@ -176,9 +177,6 @@
             class="inline-flex items-center gap-1 text-[11px] font-bold text-horizon-500 transition hover:text-white"
           >
             Abrir en Maps
-            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
-            </svg>
           </a>
         </div>
 
@@ -225,12 +223,33 @@
         <a href="#contacto" class="transition hover:text-white">Cookies</a>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5">
-        @for (method of ['VISA', 'Mastercard', 'PSE', 'Nequi', 'Efecty']; track method) {
-          <span class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[9px] font-extrabold uppercase tracking-[0.08em] text-alice-700/55">
-            {{ method }}
-          </span>
-        }
+      <div class="flex flex-col gap-2.5 md:items-end">
+        <span
+          class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-alice-700/40"
+        >
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="10" width="16" height="11" rx="2" />
+            <path stroke-linecap="round" d="M8 10V7a4 4 0 0 1 8 0v3" />
+          </svg>
+          Pagos seguros
+        </span>
+
+        <ul class="flex flex-wrap items-center gap-2 md:justify-end">
+          @for (method of paymentMethods; track method.name) {
+            <li>
+              <img
+                [src]="method.src"
+                [alt]="'Pago con ' + method.name"
+                [title]="method.name"
+                width="60"
+                height="32"
+                loading="lazy"
+                decoding="async"
+                class="h-7 w-auto rounded-md shadow-sm shadow-black/30 ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-0.5 sm:h-8"
+              />
+            </li>
+          }
+        </ul>
       </div>
     </div>
   </div>
