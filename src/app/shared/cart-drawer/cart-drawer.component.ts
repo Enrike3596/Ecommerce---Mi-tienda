@@ -1,6 +1,5 @@
-import { Component, effect, HostListener, inject, signal } from '@angular/core';
+import { Component, effect, HostListener, inject } from '@angular/core';
 import { CartService, DISCOUNT_RATE } from '../../core/services/cart.service';
-import { ToastService } from '../../core/services/toast.service';
 import { formatPrice } from '../../core/utils/format';
 
 @Component({
@@ -9,16 +8,15 @@ import { formatPrice } from '../../core/utils/format';
 })
 export class CartDrawerComponent {
   protected readonly cart = inject(CartService);
-  private readonly toast = inject(ToastService);
 
-  protected readonly checkingOut = signal(false);
   protected readonly discountPercent = Math.round(DISCOUNT_RATE * 100);
   protected readonly formatPrice = formatPrice;
 
   constructor() {
     effect((onCleanup) => {
       const isOpen = this.cart.isOpen();
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      const checkoutOpen = this.cart.checkoutOpen();
+      document.body.style.overflow = isOpen || checkoutOpen ? 'hidden' : '';
       onCleanup(() => {
         document.body.style.overflow = '';
       });
@@ -31,19 +29,7 @@ export class CartDrawerComponent {
   }
 
   protected checkout(): void {
-    if (!this.cart.items().length || this.checkingOut()) return;
-
-    this.checkingOut.set(true);
-    setTimeout(() => {
-      this.checkingOut.set(false);
-      this.cart.clear();
-      this.cart.close();
-      this.toast.show(
-        '¡Pedido confirmado!',
-        'success',
-        'Gracias por comprar en MAREA. Te enviamos el detalle por correo.',
-      );
-    }, 1400);
+    this.cart.openCheckout();
   }
 
   protected continueShopping(): void {

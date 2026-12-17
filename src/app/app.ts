@@ -1,6 +1,7 @@
 import { Component, HostListener, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CartDrawerComponent } from './shared/cart-drawer/cart-drawer.component';
+import { CheckoutModalComponent } from './shared/checkout-modal/checkout-modal.component';
 import { FooterComponent } from './shared/footer/footer.component';
 import { HeaderComponent } from './shared/header/header.component';
 import { ProductModalComponent } from './shared/product-modal/product-modal.component';
@@ -12,6 +13,7 @@ import { ToastComponent } from './shared/toast/toast.component';
     HeaderComponent,
     FooterComponent,
     CartDrawerComponent,
+    CheckoutModalComponent,
     ProductModalComponent,
     ToastComponent,
   ],
