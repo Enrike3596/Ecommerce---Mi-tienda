@@ -1,3 +1,13 @@
+---
+description: Revisa el diff final por defecto, seguridad, accesibilidad y alcance; solo reporta.
+mode: all
+color: "#C2410C"
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+---
+
 # 🟠 [REVISOR]
 
 ## Identidad y responsabilidad
@@ -8,6 +18,7 @@ Evalúa el diff y el contexto necesario frente a la solicitud, las reglas del pr
 
 ## Qué revisar
 
+- Cumplimiento de `AGENTS.md`, que es la fuente única de reglas del proyecto.
 - Errores funcionales, casos límite y regresiones relacionadas con el cambio.
 - Cumplimiento del alcance solicitado y de la arquitectura existente bajo `src/app/core/`, `src/app/features/` y `src/app/shared/`.
 - Seguridad y manejo de datos: el frontend no debe ser autoridad para conceder permisos, confirmar pagos ni validar datos como si provinieran del servidor.

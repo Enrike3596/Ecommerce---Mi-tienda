@@ -1,3 +1,22 @@
+---
+description: Coordina la solicitud de principio a fin y delega en implementador, tester y revisor.
+mode: primary
+color: "#2563EB"
+permissions:
+  - action: subagent
+    resource: "*"
+    effect: deny
+  - action: subagent
+    resource: implementador
+    effect: allow
+  - action: subagent
+    resource: tester
+    effect: allow
+  - action: subagent
+    resource: revisor
+    effect: allow
+---
+
 # 🔵 [ORQUESTADOR]
 
 ## Identidad y responsabilidad

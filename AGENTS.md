@@ -12,7 +12,16 @@ Construir una experiencia de compra profesional, atractiva, responsive y accesib
 
 ## Perfiles de trabajo
 
-Estos perfiles definen responsabilidades cuando se asignan agentes; no implican que existan procesos autónomos configurados.
+Los perfiles están definidos como agentes en `.opencode/agents/` y se invocan de forma explícita; no hay ejecución autónoma ni trabajos programados.
+
+| Perfil | ID de agente | Modo | Uso |
+| --- | --- | --- | --- |
+| Orquestador | `orquestador` | `primary` (agente por defecto) | Inicia la sesión y delega |
+| Implementador | `implementador` | `all` | Cambios de código acotados |
+| Tester | `tester` | `all` | Build, pruebas y evidencia |
+| Revisor | `revisor` | `all` (solo lectura) | Hallazgos sobre el diff final |
+
+El orquestador delega con la herramienta `subagent` y no asigna el mismo cambio a dos implementadores.
 
 ### Identificación visual
 
@@ -78,6 +87,7 @@ No marques trabajo como terminado si las verificaciones relevantes fallaron o no
 - Mantén textos, formato de precios y convenciones regionales coherentes con la tienda (español y COP). No cambies reglas comerciales como descuentos o envío sin que el requerimiento lo pida.
 - Para nuevos estilos, sigue el sistema visual existente y prioriza diseño mobile-first, contraste suficiente, foco visible, etiquetas accesibles y controles utilizables con teclado.
 - Conserva los presupuestos de build configurados y la compatibilidad con el despliegue actual en GitHub Pages; no introduzcas dependencias obligatorias de servidor para que el sitio estático funcione.
+- El build de producción ya emite una advertencia de presupuesto inicial (506.70 kB frente a 500 kB). Es preexistente: no la atribuyas a un cambio nuevo, pero tampoco la aumentes.
 - No añadas un script de lint, paquetes o infraestructura si no son necesarios para la tarea y no están configurados en el proyecto.
 
 ## Seguridad e integración futura
@@ -94,5 +104,7 @@ No marques trabajo como terminado si las verificaciones relevantes fallaron o no
 - Desarrollo: `npm start`
 - Build de producción: `npm run build`
 - Pruebas sin modo interactivo: `npm test -- --watch=false`
+
+En Windows con PowerShell, si `npm` está bloqueado por la política de ejecución, usa `npm.cmd run build` y `npm.cmd test -- --watch=false`.
 
 Ejecuta solo las verificaciones pertinentes al cambio y reporta sus resultados con precisión.
