@@ -1,0 +1,49 @@
+# =============================================================================
+# .gitignore - Ecommerce Mi-Tienda (Angular / Node)
+# =============================================================================
+
+# Dependencias
+node_modules/
+
+# Caché de compilación Angular / Vite
+.angular/
+.vite/
+
+# Salida de compilación
+dist/
+dist-*/. 
+build/
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Cobertura de pruebas
+coverage/
+.nyc_output/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Varios
+*.pem
+*.lock.json
