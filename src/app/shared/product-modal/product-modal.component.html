@@ -4,6 +4,7 @@
     role="dialog"
     aria-modal="true"
     [attr.aria-label]="'Detalle de ' + p.name"
+    [appFocusTrap]="product() !== null"
     (click)="close()"
   >
     <div

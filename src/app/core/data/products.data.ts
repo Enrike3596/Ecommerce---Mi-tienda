@@ -113,7 +113,7 @@ export const PRODUCTS: Product[] = [
     sizes: ['S', 'M', 'L', 'XL'],
     rating: 4.8,
     reviews: 67,
-    badge: '-15%',
+    badge: '-13%',
     featured: true,
   },
   {

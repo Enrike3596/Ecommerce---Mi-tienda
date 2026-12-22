@@ -106,6 +106,7 @@
               type="email"
               class="min-w-0 flex-1 bg-transparent px-4 text-sm text-white placeholder:text-alice-700/35 focus:outline-none"
               placeholder="tu@correo.com"
+              autocomplete="email"
               [value]="email()"
               (input)="onEmail($event)"
               required
@@ -121,6 +122,9 @@
               </svg>
             </button>
           </div>
+          <p class="mt-2 text-[10px] leading-relaxed text-alice-700/40">
+            Demostración: este formulario no envía datos a ningún servidor.
+          </p>
         </form>
       </div>
 
@@ -134,7 +138,7 @@
                 <button
                   type="button"
                   class="text-sm text-alice-700/60 transition hover:text-white"
-                  (click)="selectCategory(link.category)"
+                  (click)="selectShopLink(link)"
                 >
                   {{ link.label }}
                 </button>

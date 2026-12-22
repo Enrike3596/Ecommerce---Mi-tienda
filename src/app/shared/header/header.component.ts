@@ -1,4 +1,4 @@
-import { Component, computed, HostListener, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, HostListener, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CategoryFilter, Product } from '../../core/models/product.model';
 import { CartService } from '../../core/services/cart.service';
@@ -7,10 +7,11 @@ import { ShopStore } from '../../core/services/shop.store';
 import { ThemeService } from '../../core/services/theme.service';
 import { formatPrice } from '../../core/utils/format';
 import { AuthModalComponent } from '../auth-modal/auth-modal.component';
+import { FocusTrapDirective } from '../focus-trap/focus-trap.directive';
 
 @Component({
   selector: 'app-header',
-  imports: [FormsModule, AuthModalComponent],
+  imports: [FormsModule, AuthModalComponent, FocusTrapDirective],
   templateUrl: './header.component.html',
 })
 export class HeaderComponent {
@@ -21,11 +22,14 @@ export class HeaderComponent {
 
   protected readonly searchOpen = signal(false);
   protected readonly mobileOpen = signal(false);
+  protected readonly collectionsOpen = signal(false);
   protected readonly authOpen = signal(false);
   protected readonly searchTerm = signal('');
   protected readonly formatPrice = formatPrice;
 
   protected readonly results = computed(() => this.products.search(this.searchTerm(), 5));
+  private readonly collectionsButton =
+    viewChild<ElementRef<HTMLButtonElement>>('collectionsButton');
 
   protected readonly announcements = [
     'Envío gratis en pedidos superiores a $500.000',
@@ -51,21 +55,41 @@ export class HeaderComponent {
 
   @HostListener('document:keydown.escape')
   protected onEscape(): void {
-    if (this.searchOpen()) {
+    if (this.authOpen()) {
+      this.closeAuth();
+    } else if (this.searchOpen()) {
       this.closeSearch();
     } else if (this.mobileOpen()) {
       this.mobileOpen.set(false);
+    } else if (this.collectionsOpen()) {
+      this.collectionsOpen.set(false);
+      this.collectionsButton()?.nativeElement.focus();
     }
+  }
+
+  @HostListener('document:click', ['$event'])
+  protected onDocumentClick(event: MouseEvent): void {
+    if (!this.collectionsOpen()) return;
+    const target = event.target;
+    if (target instanceof Element && target.closest('[data-collections]')) return;
+    this.collectionsOpen.set(false);
   }
 
   protected toggleSearch(): void {
     this.searchOpen.update((open) => !open);
     this.mobileOpen.set(false);
+    this.collectionsOpen.set(false);
   }
 
   protected closeSearch(): void {
     this.searchOpen.set(false);
     this.searchTerm.set('');
+  }
+
+  protected toggleCollections(): void {
+    this.collectionsOpen.update((open) => !open);
+    this.mobileOpen.set(false);
+    this.searchOpen.set(false);
   }
 
   protected onSearchInput(value: string): void {
@@ -92,6 +116,8 @@ export class HeaderComponent {
   protected selectCategory(category: CategoryFilter): void {
     this.shop.setCategory(category);
     this.mobileOpen.set(false);
+    this.collectionsOpen.set(false);
+    this.scrollToCatalog();
   }
 
   protected countFor(category: CategoryFilter): number {
@@ -103,6 +129,7 @@ export class HeaderComponent {
   protected toggleMobile(): void {
     this.mobileOpen.update((open) => !open);
     this.searchOpen.set(false);
+    this.collectionsOpen.set(false);
   }
 
   protected openAuth(): void {

@@ -340,6 +340,10 @@
   .link-underline {
     @apply relative inline-flex items-center gap-1.5 text-sm font-bold text-ink-500 transition-colors hover:text-ocean-600 dark:text-alice-700 dark:hover:text-horizon-400;
   }
+
+  .defer-overlay {
+    @apply fixed inset-0 z-[130] grid place-items-center bg-[#071524a6] p-[1rem];
+  }
 }
 
 @layer utilities {

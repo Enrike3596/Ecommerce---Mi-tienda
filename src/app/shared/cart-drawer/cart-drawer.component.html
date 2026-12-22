@@ -2,7 +2,9 @@
   class="fixed inset-0 z-[100] transition-opacity duration-300"
   [class.pointer-events-none]="!cart.isOpen()"
   [class.opacity-0]="!cart.isOpen()"
-  [attr.aria-hidden]="!cart.isOpen()"
+  [attr.aria-hidden]="cart.isOpen() ? null : 'true'"
+  [attr.inert]="cart.isOpen() ? null : ''"
+  [appFocusTrap]="cart.isOpen()"
 >
   <div class="absolute inset-0 bg-ink-500/55 backdrop-blur-sm" (click)="cart.close()"></div>
 

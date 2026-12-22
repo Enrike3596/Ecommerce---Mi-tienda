@@ -4,6 +4,7 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="checkout-title"
+    [appFocusTrap]="cart.checkoutOpen()"
     (click)="close()"
   >
     <div
@@ -22,7 +23,11 @@
       </button>
 
       @if (confirmed(); as order) {
-        <div class="flex flex-col gap-5 overflow-y-auto px-6 pb-6 pt-12 sm:px-8">
+        <div
+          class="flex flex-col gap-5 overflow-y-auto px-6 pb-6 pt-12 sm:px-8"
+          role="status"
+          aria-live="polite"
+        >
           <div class="flex flex-col items-center gap-2 text-center">
             <span
               class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"
@@ -38,16 +43,27 @@
                 <circle cx="12" cy="12" r="9" />
               </svg>
             </span>
-            <p class="eyebrow">Pedido recibido</p>
-            <h2 id="checkout-title" class="font-display text-2xl text-ink-500 dark:text-white">
+            <p class="eyebrow">Pedido de demostración</p>
+            <h2
+              #confirmationTitle
+              id="checkout-title"
+              tabindex="-1"
+              class="font-display text-2xl text-ink-500 focus:outline-none dark:text-white"
+            >
               ¡Gracias, {{ order.name.split(' ')[0] }}!
             </h2>
             <p class="text-sm leading-relaxed text-ink-500/55 dark:text-alice-700/55">
-              Registramos tu pedido
+              Guardamos una referencia local
               <strong class="text-ink-500 dark:text-white">#{{ order.reference }}</strong
-              >. Te contactaremos al teléfono {{ order.phone }} para coordinar el pago y la entrega.
+              >. Te contactaríamos al teléfono {{ order.phone }} para coordinar el pago y la entrega.
             </p>
           </div>
+
+          <p
+            class="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-700 dark:text-amber-300"
+          >
+            Demostración: no se enviaron datos a ningún servidor ni se realizó ningún cobro.
+          </p>
 
           <dl
             class="flex flex-col gap-2 rounded-2xl border border-ink-500/[0.07] bg-alice-900/70 p-4 text-sm dark:border-white/[0.07] dark:bg-white/[0.03]"
@@ -109,11 +125,13 @@
                 formControlName="name"
                 class="field"
                 [class.border-rose-400]="invalid('name')"
+                [attr.aria-invalid]="invalid('name') ? 'true' : null"
+                [attr.aria-describedby]="invalid('name') ? 'checkout-name-error' : null"
                 placeholder="Tu nombre"
                 autocomplete="name"
               />
               @if (invalid('name')) {
-                <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                <p id="checkout-name-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
                   Escribe tu nombre completo.
                 </p>
               }
@@ -128,11 +146,13 @@
                   formControlName="email"
                   class="field"
                   [class.border-rose-400]="invalid('email')"
+                  [attr.aria-invalid]="invalid('email') ? 'true' : null"
+                  [attr.aria-describedby]="invalid('email') ? 'checkout-email-error' : null"
                   placeholder="tucorreo@ejemplo.com"
                   autocomplete="email"
                 />
                 @if (invalid('email')) {
-                  <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                  <p id="checkout-email-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
                     Ingresa un correo válido.
                   </p>
                 }
@@ -146,11 +166,13 @@
                   formControlName="phone"
                   class="field"
                   [class.border-rose-400]="invalid('phone')"
+                  [attr.aria-invalid]="invalid('phone') ? 'true' : null"
+                  [attr.aria-describedby]="invalid('phone') ? 'checkout-phone-error' : null"
                   placeholder="300 123 4567"
                   autocomplete="tel"
                 />
                 @if (invalid('phone')) {
-                  <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                  <p id="checkout-phone-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
                     Ingresa un teléfono de contacto.
                   </p>
                 }
@@ -165,11 +187,13 @@
                 formControlName="address"
                 class="field"
                 [class.border-rose-400]="invalid('address')"
+                [attr.aria-invalid]="invalid('address') ? 'true' : null"
+                [attr.aria-describedby]="invalid('address') ? 'checkout-address-error' : null"
                 placeholder="Calle 93 # 12-34, Bogotá"
                 autocomplete="street-address"
               />
               @if (invalid('address')) {
-                <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                <p id="checkout-address-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
                   Escribe una dirección de entrega.
                 </p>
               }
@@ -335,7 +359,7 @@
               class="text-center text-[11px] leading-relaxed text-ink-500/40 dark:text-alice-700/35"
             >
               Abriremos WhatsApp con el resumen de tu pedido listo para enviar. No se cobra nada en
-              este paso.
+              este paso; es una demostración y no se envían datos a ningún servidor.
             </p>
           </form>
         </div>

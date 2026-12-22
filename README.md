@@ -40,7 +40,7 @@ npm test -- --watch=false
 
 ## Funcionalidades
 
-- **Inicio**: hero con carrusel automático (pausa al pasar el cursor), franja de beneficios y valores.
+- **Inicio**: hero con carrusel automático (pausa al pasar el cursor o al enfocar controles), franja de beneficios y valores.
 - **Catálogo**: 15 productos, búsqueda en vivo, filtros por categoría, talla, precio máximo y novedades, orden por precio/valoración.
 - **Tarjetas de producto**: galería de imágenes con transición al hover, badges, colores y compra rápida.
 - **Detalle (vista rápida)**: selector de color y talla, cantidad, guía de tallas, añadir al carrito.
@@ -59,7 +59,7 @@ src/app/
 │   ├── data/          # catálogo, slides y reseñas
 │   ├── models/        # tipos de producto y filtros
 │   ├── services/      # carrito, tienda, tema, toasts, productos
-│   └── utils/         # formato de precios COP
+│   └── utils/         # formato de precios COP y movimiento reducido
 ├── features/home/
 │   ├── home.component.*
 │   └── sections/      # hero, catálogo, editorial, opiniones, contacto

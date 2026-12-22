@@ -11,6 +11,7 @@ export class ShopStore {
   readonly size = signal('todas');
   readonly maxPrice = signal(MAX_PRICE);
   readonly sort = signal<SortOption>('destacados');
+  readonly onlyNew = signal(false);
   readonly selectedProduct = signal<Product | null>(null);
 
   readonly hasActiveFilters = computed(
@@ -19,7 +20,8 @@ export class ShopStore {
       this.category() !== 'todos' ||
       this.size() !== 'todas' ||
       this.maxPrice() !== MAX_PRICE ||
-      this.sort() !== 'destacados',
+      this.sort() !== 'destacados' ||
+      this.onlyNew(),
   );
 
   setCategory(category: CategoryFilter): void {
@@ -40,6 +42,7 @@ export class ShopStore {
     this.size.set('todas');
     this.maxPrice.set(MAX_PRICE);
     this.sort.set('destacados');
+    this.onlyNew.set(false);
   }
 
   goToCatalog(category?: CategoryFilter): void {
@@ -47,5 +50,11 @@ export class ShopStore {
     if (typeof document !== 'undefined') {
       document.getElementById('tienda')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  goToNewArrivals(): void {
+    this.resetFilters();
+    this.onlyNew.set(true);
+    this.goToCatalog();
   }
 }

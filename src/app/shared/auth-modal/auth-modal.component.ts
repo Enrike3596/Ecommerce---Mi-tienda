@@ -1,12 +1,13 @@
 import { Component, effect, HostListener, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ToastService } from '../../core/services/toast.service';
+import { FocusTrapDirective } from '../focus-trap/focus-trap.directive';
 
 type AuthMode = 'login' | 'register';
 
 @Component({
   selector: 'app-auth-modal',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, FocusTrapDirective],
   templateUrl: './auth-modal.component.html',
 })
 export class AuthModalComponent {
@@ -27,12 +28,8 @@ export class AuthModalComponent {
   });
 
   constructor() {
-    effect((onCleanup) => {
-      const isOpen = this.open();
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      onCleanup(() => {
-        document.body.style.overflow = '';
-      });
+    effect(() => {
+      if (this.open()) this.resetForm();
     });
   }
 
@@ -47,6 +44,7 @@ export class AuthModalComponent {
 
   protected switchMode(mode: AuthMode): void {
     this.mode.set(mode);
+    this.applyNameValidators(mode);
     this.form.controls.name.reset('');
   }
 
@@ -60,27 +58,36 @@ export class AuthModalComponent {
   }
 
   protected submit(): void {
-    if (this.mode() === 'register' && !this.form.controls.name.value.trim()) {
-      this.form.controls.name.markAsTouched();
-      this.toast.show('Cuéntanos tu nombre', 'error', 'Es necesario para crear tu cuenta.');
-      return;
-    }
-
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
     this.toast.show(
-      this.mode() === 'login' ? 'Bienvenido de nuevo' : 'Tu cuenta fue creada',
+      this.mode() === 'login' ? 'Sesión de demostración' : 'Cuenta de demostración creada',
       'success',
       'Demostración: no se enviaron datos a ningún servidor.',
     );
-    this.form.reset({ name: '', email: '', password: '', remember: true });
+    this.resetForm();
     this.close();
   }
 
   protected social(provider: string): void {
     this.toast.show(`Continuar con ${provider}`, 'info', 'Disponible próximamente en la tienda real.');
+  }
+
+  private resetForm(): void {
+    this.mode.set('login');
+    this.showPassword.set(false);
+    this.applyNameValidators('login');
+    this.form.reset({ name: '', email: '', password: '', remember: true });
+  }
+
+  private applyNameValidators(mode: AuthMode): void {
+    const control = this.form.controls.name;
+    control.setValidators(
+      mode === 'register' ? [Validators.required, Validators.minLength(2)] : [],
+    );
+    control.updateValueAndValidity({ emitEvent: false });
   }
 }

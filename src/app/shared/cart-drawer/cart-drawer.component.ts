@@ -1,25 +1,25 @@
 import { Component, effect, HostListener, inject } from '@angular/core';
 import { CartService, DISCOUNT_RATE } from '../../core/services/cart.service';
+import { ScrollLockService } from '../../core/services/scroll-lock.service';
 import { formatPrice } from '../../core/utils/format';
+import { FocusTrapDirective } from '../focus-trap/focus-trap.directive';
 
 @Component({
   selector: 'app-cart-drawer',
+  imports: [FocusTrapDirective],
   templateUrl: './cart-drawer.component.html',
 })
 export class CartDrawerComponent {
   protected readonly cart = inject(CartService);
+  private readonly scrollLock = inject(ScrollLockService);
 
   protected readonly discountPercent = Math.round(DISCOUNT_RATE * 100);
   protected readonly formatPrice = formatPrice;
 
   constructor() {
     effect((onCleanup) => {
-      const isOpen = this.cart.isOpen();
-      const checkoutOpen = this.cart.checkoutOpen();
-      document.body.style.overflow = isOpen || checkoutOpen ? 'hidden' : '';
-      onCleanup(() => {
-        document.body.style.overflow = '';
-      });
+      this.scrollLock.set('cart-drawer', this.cart.isOpen() || this.cart.checkoutOpen());
+      onCleanup(() => this.scrollLock.unlock('cart-drawer'));
     });
   }
 

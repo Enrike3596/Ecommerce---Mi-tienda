@@ -1,8 +1,10 @@
 <section
   id="inicio"
   class="relative isolate h-[86svh] min-h-[600px] max-h-[860px] overflow-hidden bg-ink-500"
-  (mouseenter)="pause()"
-  (mouseleave)="resume()"
+  (mouseenter)="hoverPaused.set(true)"
+  (mouseleave)="hoverPaused.set(false)"
+  (focusin)="focusPaused.set(true)"
+  (focusout)="focusPaused.set(false)"
   aria-roledescription="carrusel"
   aria-label="Colección destacada"
 >
@@ -13,6 +15,7 @@
       [class.opacity-0]="i !== index()"
       [class.pointer-events-none]="i !== index()"
       [attr.aria-hidden]="i !== index()"
+      [attr.inert]="i !== index() ? '' : null"
     >
       <img
         [src]="slide.image"

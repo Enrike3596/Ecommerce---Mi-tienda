@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { REVIEWS } from '../../../../core/data/products.data';
 import { ToastService } from '../../../../core/services/toast.service';
+import { prefersReducedMotion } from '../../../../core/utils/motion';
 import { RatingStarsComponent } from '../../../../shared/rating-stars/rating-stars.component';
 
 const AUTO_ADVANCE_MS = 5000;
@@ -78,7 +79,7 @@ export class ReviewsComponent implements AfterViewInit, OnDestroy {
   }
 
   private autoAdvance(): void {
-    if (this.paused() || document.hidden) return;
+    if (this.paused() || document.hidden || prefersReducedMotion()) return;
 
     const pages = Math.max(1, this.pageCount());
     this.scrollToIndex((this.active() + 1) % pages);

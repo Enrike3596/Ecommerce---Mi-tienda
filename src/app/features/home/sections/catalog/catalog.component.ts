@@ -16,7 +16,6 @@ export class CatalogComponent {
 
   protected readonly categories = this.products.categories;
   protected readonly filtersOpen = signal(false);
-  protected readonly onlyNew = signal(false);
   protected readonly formatPrice = formatPrice;
   protected readonly maxPriceLimit = MAX_PRICE;
   protected readonly minPriceLimit = 50000;
@@ -55,7 +54,7 @@ export class CatalogComponent {
     if (this.shop.category() !== 'todos') count++;
     if (this.shop.size() !== 'todas') count++;
     if (this.shop.maxPrice() !== MAX_PRICE) count++;
-    if (this.onlyNew()) count++;
+    if (this.shop.onlyNew()) count++;
     return count;
   });
 
@@ -64,7 +63,7 @@ export class CatalogComponent {
     const category = this.shop.category();
     const size = this.shop.size();
     const maxPrice = this.shop.maxPrice();
-    const onlyNew = this.onlyNew();
+    const onlyNew = this.shop.onlyNew();
 
     const list = this.products.all.filter((product) => {
       const haystack =
@@ -113,7 +112,6 @@ export class CatalogComponent {
 
   protected clearFilters(): void {
     this.shop.resetFilters();
-    this.onlyNew.set(false);
   }
 
   protected categoryClass(category: CategoryFilter): string {

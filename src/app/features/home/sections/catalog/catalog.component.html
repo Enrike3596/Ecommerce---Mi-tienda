@@ -158,8 +158,8 @@
                 <input
                   type="checkbox"
                   class="peer h-5 w-9 cursor-pointer appearance-none rounded-full bg-ink-500/15 transition checked:bg-ocean-500 dark:bg-white/15"
-                  [checked]="onlyNew()"
-                  (change)="onlyNew.set(!onlyNew())"
+                  [checked]="shop.onlyNew()"
+                  (change)="shop.onlyNew.set(!shop.onlyNew())"
                 />
                 <span
                   class="pointer-events-none absolute left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4"
@@ -185,7 +185,7 @@
         }
       </p>
 
-      @if (shop.hasActiveFilters() || onlyNew()) {
+      @if (shop.hasActiveFilters()) {
         <button
           type="button"
           class="inline-flex items-center gap-1.5 text-xs font-bold text-ocean-600 transition hover:text-ocean-500 dark:text-horizon-400 dark:hover:text-horizon-300"

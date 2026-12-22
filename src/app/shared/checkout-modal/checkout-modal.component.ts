@@ -1,8 +1,17 @@
-import { Component, effect, HostListener, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  effect,
+  HostListener,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CartService, DISCOUNT_RATE } from '../../core/services/cart.service';
 import { ToastService } from '../../core/services/toast.service';
 import { formatPrice } from '../../core/utils/format';
+import { FocusTrapDirective } from '../focus-trap/focus-trap.directive';
 
 const WHATSAPP_NUMBER = '573001234567';
 
@@ -24,7 +33,7 @@ interface ConfirmedOrder {
 
 @Component({
   selector: 'app-checkout-modal',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, FocusTrapDirective],
   templateUrl: './checkout-modal.component.html',
 })
 export class CheckoutModalComponent {
@@ -35,6 +44,7 @@ export class CheckoutModalComponent {
   protected readonly submitting = signal(false);
   protected readonly confirmed = signal<ConfirmedOrder | null>(null);
   protected readonly discountPercent = Math.round(DISCOUNT_RATE * 100);
+  private readonly confirmationTitle = viewChild<ElementRef<HTMLElement>>('confirmationTitle');
   protected readonly formatPrice = formatPrice;
 
   protected readonly paymentMethods: PaymentMethod[] = [
@@ -65,9 +75,14 @@ export class CheckoutModalComponent {
 
   constructor() {
     effect(() => {
-      if (!this.cart.checkoutOpen()) return;
+      this.cart.checkoutOpen();
       this.confirmed.set(null);
       this.submitting.set(false);
+      this.resetForm();
+    });
+
+    effect(() => {
+      if (this.confirmed()) this.confirmationTitle()?.nativeElement.focus();
     });
   }
 
@@ -142,11 +157,12 @@ export class CheckoutModalComponent {
       });
       this.submitting.set(false);
       this.cart.clear();
+      this.resetForm();
 
       this.toast.show(
-        '¡Pedido confirmado!',
+        'Pedido de demostración',
         'success',
-        `Referencia ${reference}. Te contactaremos para coordinar el pago y la entrega.`,
+        `Referencia ${reference}. Demostración: no se enviaron datos a ningún servidor ni se procesó ningún pago.`,
       );
     }, 1200);
   }
@@ -198,5 +214,15 @@ export class CheckoutModalComponent {
 
   private paymentLabel(value: string): string {
     return this.paymentMethods.find((method) => method.value === value)?.label ?? 'Efectivo';
+  }
+
+  private resetForm(): void {
+    this.form.reset({
+      name: '',
+      email: '',
+      phone: '',
+      address: '',
+      paymentMethod: 'efectivo',
+    });
   }
 }

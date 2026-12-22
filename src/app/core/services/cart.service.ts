@@ -1,7 +1,16 @@
 import { computed, Injectable, signal } from '@angular/core';
-import { CartItem, Product } from '../models/product.model';
+import { CartItem, CategoryId, Product } from '../models/product.model';
 
 const STORAGE_KEY = 'marea-cart';
+const MIN_QUANTITY = 1;
+const MAX_QUANTITY = 99;
+const CATEGORY_IDS: readonly CategoryId[] = [
+  'mujer',
+  'hombre',
+  'abrigos',
+  'calzado',
+  'accesorios',
+];
 
 /** Compra mínima para obtener descuento y envío gratis. */
 export const DISCOUNT_THRESHOLD = 500000;
@@ -49,6 +58,9 @@ export class CartService {
   );
 
   add(product: Product, size: string, color: string, quantity = 1): void {
+    const amount = this.normalizeQuantity(quantity);
+    if (amount === null) return;
+
     const key = `${product.id}__${size}__${color}`;
     const existing = this._items().find((item) => item.key === key);
 
@@ -56,7 +68,7 @@ export class CartService {
       this._items.update((items) =>
         items.map((item) =>
           item.key === key
-            ? { ...item, quantity: Math.min(99, item.quantity + quantity) }
+            ? { ...item, quantity: Math.min(MAX_QUANTITY, item.quantity + amount) }
             : item,
         ),
       );
@@ -70,7 +82,7 @@ export class CartService {
         image: product.images[0],
         size,
         color,
-        quantity,
+        quantity: amount,
       };
       this._items.update((items) => [...items, newItem]);
     }
@@ -81,7 +93,9 @@ export class CartService {
   increase(key: string): void {
     this._items.update((items) =>
       items.map((item) =>
-        item.key === key ? { ...item, quantity: Math.min(99, item.quantity + 1) } : item,
+        item.key === key
+          ? { ...item, quantity: Math.min(MAX_QUANTITY, item.quantity + 1) }
+          : item,
       ),
     );
     this.persist();
@@ -146,17 +160,43 @@ export class CartService {
       const parsed: unknown = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
 
-      return parsed.filter(
-        (item): item is CartItem =>
-          !!item &&
-          typeof item === 'object' &&
-          typeof (item as CartItem).key === 'string' &&
-          typeof (item as CartItem).price === 'number' &&
-          typeof (item as CartItem).quantity === 'number' &&
-          (item as CartItem).quantity > 0,
-      );
+      return parsed.filter((item): item is CartItem => this.isCartItem(item));
     } catch {
       return [];
     }
+  }
+
+  private normalizeQuantity(quantity: number): number | null {
+    if (!Number.isFinite(quantity)) return null;
+    const amount = Math.floor(quantity);
+    if (amount < MIN_QUANTITY) return null;
+    return Math.min(MAX_QUANTITY, amount);
+  }
+
+  private isCartItem(value: unknown): value is CartItem {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    const item = value as Record<string, unknown>;
+
+    return (
+      this.isNonEmptyString(item['key']) &&
+      this.isNonEmptyString(item['productId']) &&
+      this.isNonEmptyString(item['name']) &&
+      typeof item['category'] === 'string' &&
+      CATEGORY_IDS.includes(item['category'] as CategoryId) &&
+      typeof item['price'] === 'number' &&
+      Number.isFinite(item['price']) &&
+      item['price'] >= 0 &&
+      this.isNonEmptyString(item['image']) &&
+      this.isNonEmptyString(item['size']) &&
+      this.isNonEmptyString(item['color']) &&
+      typeof item['quantity'] === 'number' &&
+      Number.isInteger(item['quantity']) &&
+      item['quantity'] >= MIN_QUANTITY &&
+      item['quantity'] <= MAX_QUANTITY
+    );
+  }
+
+  private isNonEmptyString(value: unknown): value is string {
+    return typeof value === 'string' && value.trim().length > 0;
   }
 }

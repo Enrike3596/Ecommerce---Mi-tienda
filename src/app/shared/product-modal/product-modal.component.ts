@@ -4,11 +4,12 @@ import { CartService } from '../../core/services/cart.service';
 import { ShopStore } from '../../core/services/shop.store';
 import { ToastService } from '../../core/services/toast.service';
 import { discountPercent, formatPrice } from '../../core/utils/format';
+import { FocusTrapDirective } from '../focus-trap/focus-trap.directive';
 import { RatingStarsComponent } from '../rating-stars/rating-stars.component';
 
 @Component({
   selector: 'app-product-modal',
-  imports: [RatingStarsComponent],
+  imports: [RatingStarsComponent, FocusTrapDirective],
   templateUrl: './product-modal.component.html',
 })
 export class ProductModalComponent {
@@ -37,14 +38,6 @@ export class ProductModalComponent {
       this.selectedSize.set(product.sizes[0]);
       this.selectedColor.set(product.colors[0]);
       this.quantity.set(1);
-    });
-
-    effect((onCleanup) => {
-      const isOpen = this.product() !== null;
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      onCleanup(() => {
-        document.body.style.overflow = '';
-      });
     });
   }
 

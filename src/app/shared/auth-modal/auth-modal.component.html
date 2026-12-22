@@ -4,6 +4,7 @@
     role="dialog"
     aria-modal="true"
     aria-label="Acceso a tu cuenta"
+    [appFocusTrap]="open()"
     (click)="close()"
   >
     <div
@@ -71,11 +72,15 @@
                 formControlName="name"
                 class="field"
                 [class.border-rose-400]="invalid('name')"
+                [attr.aria-invalid]="invalid('name') ? 'true' : null"
+                [attr.aria-describedby]="invalid('name') ? 'auth-name-error' : null"
                 placeholder="Tu nombre"
                 autocomplete="name"
               />
               @if (invalid('name')) {
-                <p class="mt-1.5 text-[11px] font-semibold text-rose-500">Escribe tu nombre.</p>
+                <p id="auth-name-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                  Escribe tu nombre.
+                </p>
               }
             </div>
           }
@@ -88,11 +93,15 @@
               formControlName="email"
               class="field"
               [class.border-rose-400]="invalid('email')"
+              [attr.aria-invalid]="invalid('email') ? 'true' : null"
+              [attr.aria-describedby]="invalid('email') ? 'auth-email-error' : null"
               placeholder="tucorreo@ejemplo.com"
               autocomplete="email"
             />
             @if (invalid('email')) {
-              <p class="mt-1.5 text-[11px] font-semibold text-rose-500">Ingresa un correo válido.</p>
+              <p id="auth-email-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                Ingresa un correo válido.
+              </p>
             }
           </div>
 
@@ -105,6 +114,8 @@
                 formControlName="password"
                 class="field pr-11"
                 [class.border-rose-400]="invalid('password')"
+                [attr.aria-invalid]="invalid('password') ? 'true' : null"
+                [attr.aria-describedby]="invalid('password') ? 'auth-password-error' : null"
                 placeholder="Mínimo 6 caracteres"
                 autocomplete="current-password"
               />
@@ -127,7 +138,9 @@
               </button>
             </div>
             @if (invalid('password')) {
-              <p class="mt-1.5 text-[11px] font-semibold text-rose-500">Mínimo 6 caracteres.</p>
+              <p id="auth-password-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                Mínimo 6 caracteres.
+              </p>
             }
           </div>
 

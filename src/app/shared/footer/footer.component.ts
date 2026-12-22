@@ -22,8 +22,8 @@ export class FooterComponent {
     { name: 'Efecty', src: 'payments/efecty.svg' },
   ];
 
-  protected readonly shopLinks: { label: string; category: CategoryId }[] = [
-    { label: 'Novedades', category: 'mujer' },
+  protected readonly shopLinks: { label: string; category?: CategoryId; onlyNew?: boolean }[] = [
+    { label: 'Novedades', onlyNew: true },
     { label: 'Mujer', category: 'mujer' },
     { label: 'Hombre', category: 'hombre' },
     { label: 'Abrigos', category: 'abrigos' },
@@ -45,15 +45,21 @@ export class FooterComponent {
     }
 
     this.toast.show(
-      'Bienvenido al círculo MAREA',
+      'Suscripción de demostración',
       'success',
-      'Revisa tu bandeja: te enviamos el código de 10% de bienvenida.',
+      'Demostración: no se enviaron datos a ningún servidor ni se envió ningún código de bienvenida.',
     );
     this.email.set('');
   }
 
-  protected selectCategory(category: CategoryId): void {
-    this.shop.setCategory(category);
-    document.getElementById('tienda')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  protected selectShopLink(link: { category?: CategoryId; onlyNew?: boolean }): void {
+    if (link.onlyNew) {
+      this.shop.goToNewArrivals();
+      return;
+    }
+    if (link.category) {
+      this.shop.resetFilters();
+      this.shop.goToCatalog(link.category);
+    }
   }
 }

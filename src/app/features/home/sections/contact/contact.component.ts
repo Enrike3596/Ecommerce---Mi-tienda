@@ -38,6 +38,8 @@ export class ContactComponent {
   }
 
   protected submit(): void {
+    if (this.sending()) return;
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.toast.show(
@@ -53,9 +55,9 @@ export class ContactComponent {
       this.sending.set(false);
       this.sent.set(true);
       this.toast.show(
-        'Mensaje enviado',
+        'Mensaje de demostración',
         'success',
-        'Gracias por escribirnos. Te respondemos en menos de 24 horas hábiles.',
+        'Demostración: no se enviaron datos a ningún servidor.',
       );
       this.form.reset({
         name: '',

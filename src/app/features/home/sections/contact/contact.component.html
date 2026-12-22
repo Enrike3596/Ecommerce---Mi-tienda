@@ -121,9 +121,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
               </svg>
               <div>
-                <p class="text-xs font-bold">¡Mensaje enviado con éxito!</p>
+                <p class="text-xs font-bold">Mensaje de demostración registrado</p>
                 <p class="mt-0.5 text-[11px] leading-relaxed opacity-80">
-                  Gracias por escribirnos. Te responderemos muy pronto.
+                  Demostración: no se enviaron datos a ningún servidor.
                 </p>
               </div>
             </div>
@@ -139,11 +139,15 @@
                   formControlName="name"
                   class="field"
                   [class.border-rose-400]="invalid('name')"
+                  [attr.aria-invalid]="invalid('name') ? 'true' : null"
+                  [attr.aria-describedby]="invalid('name') ? 'contact-name-error' : null"
                   placeholder="Tu nombre"
                   autocomplete="name"
                 />
                 @if (invalid('name')) {
-                  <p class="mt-1.5 text-[11px] font-semibold text-rose-500">Escribe tu nombre.</p>
+                  <p id="contact-name-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                    Escribe tu nombre.
+                  </p>
                 }
               </div>
 
@@ -155,11 +159,15 @@
                   formControlName="email"
                   class="field"
                   [class.border-rose-400]="invalid('email')"
+                  [attr.aria-invalid]="invalid('email') ? 'true' : null"
+                  [attr.aria-describedby]="invalid('email') ? 'contact-email-error' : null"
                   placeholder="tucorreo@ejemplo.com"
                   autocomplete="email"
                 />
                 @if (invalid('email')) {
-                  <p class="mt-1.5 text-[11px] font-semibold text-rose-500">Correo no válido.</p>
+                  <p id="contact-email-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                    Correo no válido.
+                  </p>
                 }
               </div>
             </div>
@@ -210,10 +218,12 @@
                 rows="4"
                 class="field resize-none"
                 [class.border-rose-400]="invalid('message')"
+                [attr.aria-invalid]="invalid('message') ? 'true' : null"
+                [attr.aria-describedby]="invalid('message') ? 'contact-message-error' : null"
                 placeholder="Cuéntanos en qué podemos ayudarte…"
               ></textarea>
               @if (invalid('message')) {
-                <p class="mt-1.5 text-[11px] font-semibold text-rose-500">
+                <p id="contact-message-error" class="mt-1.5 text-[11px] font-semibold text-rose-500">
                   Escribe al menos 10 caracteres.
                 </p>
               }
@@ -225,6 +235,8 @@
                   type="checkbox"
                   formControlName="privacy"
                   class="peer h-5 w-5 cursor-pointer appearance-none rounded-md border border-ink-500/20 bg-white transition checked:border-ocean-500 checked:bg-ocean-500 dark:border-white/20 dark:bg-white/5"
+                  [attr.aria-invalid]="invalid('privacy') ? 'true' : null"
+                  [attr.aria-describedby]="invalid('privacy') ? 'contact-privacy-error' : null"
                 />
                 <svg
                   class="pointer-events-none absolute h-3 w-3 text-white opacity-0 transition peer-checked:opacity-100"
@@ -245,7 +257,7 @@
               </span>
             </label>
             @if (invalid('privacy')) {
-              <p class="-mt-2 text-[11px] font-semibold text-rose-500">
+              <p id="contact-privacy-error" class="-mt-2 text-[11px] font-semibold text-rose-500">
                 Debes aceptar la política de privacidad.
               </p>
             }
@@ -264,6 +276,7 @@
 
             <p class="text-center text-[10px] leading-relaxed text-ink-500/35 dark:text-alice-700/30">
               Tus datos solo se usan para responder tu mensaje. Nunca compartimos tu información.
+              Demostración: este formulario no envía datos a ningún servidor.
             </p>
           </form>
         </div>

@@ -14,7 +14,43 @@
 <app-footer />
 
 <app-cart-drawer />
-<app-checkout-modal />
+@defer (when cart.checkoutOpen()) {
+  <app-checkout-modal />
+} @loading {
+  @if (cart.checkoutOpen()) {
+    <div
+      class="defer-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Cargando checkout"
+      [appFocusTrap]="true"
+    >
+      <div class="surface p-6 text-center">
+        <p role="status">Cargando checkout…</p>
+        <button type="button" class="btn-primary mt-4" (click)="cart.closeCheckout()">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  }
+} @error {
+  @if (cart.checkoutOpen()) {
+    <div
+      class="defer-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Error de checkout"
+      [appFocusTrap]="true"
+    >
+      <div class="surface p-6 text-center">
+        <p role="alert">No pudimos cargar el checkout. Recarga la página.</p>
+        <button type="button" class="btn-primary mt-4" (click)="cart.closeCheckout(); cart.open()">
+          Volver al carrito
+        </button>
+      </div>
+    </div>
+  }
+}
 <app-product-modal />
 <app-toast />
 
