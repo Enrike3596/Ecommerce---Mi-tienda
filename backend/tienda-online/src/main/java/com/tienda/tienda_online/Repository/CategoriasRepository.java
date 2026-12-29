@@ -7,9 +7,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CategoriasRepository extends JpaRepository<Categorias, String> {
 
-    Optional<Categorias> findBySlug(String slug);
+    Optional<Categorias> findBySlug(String slug); // Busca una categoría por su slug único (usado en URLs amigables)
 
-    boolean existsBySlug(String slug);
+    boolean existsBySlug(String slug); // Verifica si ya existe una categoría con ese slug antes de crearla o actualizarla
 
-    List<Categorias> findByActivaTrueOrderByNombreAsc();
+    List<Categorias> findByActivaTrueOrderByNombreAsc(); // Lista las categorías activas ordenadas alfabéticamente para mostrarlas en el catálogo
 }
