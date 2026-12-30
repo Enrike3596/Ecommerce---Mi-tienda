@@ -3,6 +3,7 @@ package com.tienda.tienda_online.Service; // Declara el paquete al que pertenece
 import com.tienda.tienda_online.Dtos.UsuariosDTO; // Importa el DTO que transporta los datos del usuario entre cliente y backend.
 import com.tienda.tienda_online.Entity.Usuarios; // Importa la entidad JPA que representa la tabla "usuarios" en la base de datos.
 import com.tienda.tienda_online.Repository.UsuariosRepository; // Importa el repositorio de Spring Data JPA para acceder a los datos de usuarios.
+import org.springframework.security.crypto.password.PasswordEncoder; // Importa PasswordEncoder para hashear contraseñas con BCrypt.
 import org.springframework.stereotype.Service; // Importa @Service, que marca esta clase como un componente de lógica de negocio de Spring.
 import org.springframework.transaction.annotation.Transactional; // Importa @Transactional para agrupar operaciones en una transacción de base de datos.
 import java.util.List; // Importa List para trabajar con colecciones de elementos.
@@ -12,10 +13,12 @@ import java.util.stream.Collectors; // Importa Collectors para transformar colec
 public class UsuariosService {
 
     private final UsuariosRepository usuariosRepository; // Atributo final que guarda la referencia al repositorio de usuarios (final = se asigna una sola vez).
+    private final PasswordEncoder passwordEncoder; // Codificador que hashea las contraseñas antes de guardarlas en la base de datos.
 
-    // Constructor de la clase; Spring lo usa para inyectar automáticamente el repositorio mediante inyección de dependencias.
-    public UsuariosService(UsuariosRepository usuariosRepository) {
-        this.usuariosRepository = usuariosRepository; // Asigna el repositorio recibido al atributo de la clase para usarlo en los métodos.
+    // Constructor de la clase; Spring inyecta automáticamente el repositorio y el codificador de contraseñas.
+    public UsuariosService(UsuariosRepository usuariosRepository, PasswordEncoder passwordEncoder) {
+        this.usuariosRepository = usuariosRepository; // Asigna el repositorio recibido al atributo de la clase.
+        this.passwordEncoder = passwordEncoder; // Asigna el codificador de contraseñas recibido.
     }
 
     // @Transactional(readOnly = true) indica que esta operación solo lee datos y no los modifica, optimizando la transacción.
@@ -98,7 +101,7 @@ public class UsuariosService {
         Usuarios usuario = new Usuarios(); // Instancia una nueva entidad de usuario vacía.
         usuario.setNombre(dto.getNombre().trim()); // Asigna el nombre del DTO a la entidad, eliminando espacios sobrantes.
         usuario.setEmail(dto.getEmail().toLowerCase().trim()); // Asigna el correo en minúsculas y sin espacios para estandarizarlo.
-        usuario.setPasswordHash(dto.getPassword()); // Asigna la contraseña; en un entorno real aquí se aplicaría un hash de seguridad (BCrypt).
+        usuario.setPasswordHash(passwordEncoder.encode(dto.getPassword())); // Hashea la contraseña con BCrypt antes de guardarla (nunca se guarda en texto plano).
         usuario.setVerificado(dto.getVerificado() != null ? dto.getVerificado() : false); // Asigna si está verificado; si es null, usa false por defecto.
         usuario.setActivo(dto.getActivo() != null ? dto.getActivo() : true); // Asigna si está activo; si es null, usa true por defecto.
 
@@ -146,7 +149,7 @@ public class UsuariosService {
             if (dto.getPassword().length() < 8) { // ...y si tiene menos de 8 caracteres...
                 throw new IllegalArgumentException("La contraseña debe tener al menos 8 caracteres"); // ...se lanza una excepción indicando la longitud mínima.
             }
-            usuario.setPasswordHash(dto.getPassword()); // ...se actualiza el hash de la contraseña (en producción se debería hashear con BCrypt).
+            usuario.setPasswordHash(passwordEncoder.encode(dto.getPassword())); // ...se hashea la contraseña con BCrypt antes de actualizarla.
         }
 
         usuario.setVerificado(dto.getVerificado()); // Actualiza el estado de verificación del correo.
