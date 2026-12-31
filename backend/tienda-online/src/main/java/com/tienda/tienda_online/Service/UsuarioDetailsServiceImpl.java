@@ -1,4 +1,4 @@
-package com.tienda.tienda_online.service; // Paquete que agrupa los servicios de logica de negocio (minuscula para consistencia).
+package com.tienda.tienda_online.Service; // Paquete que agrupa los servicios de logica de negocio.
 
 import com.tienda.tienda_online.Entity.Usuarios; // Importa la entidad de usuarios de la base de datos.
 import com.tienda.tienda_online.Repository.UsuariosRepository; // Importa el repositorio para acceder a usuarios.

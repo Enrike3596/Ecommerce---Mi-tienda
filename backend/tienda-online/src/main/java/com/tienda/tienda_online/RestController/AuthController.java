@@ -3,7 +3,7 @@ package com.tienda.tienda_online.RestController; // Paquete de los controladores
 import com.tienda.tienda_online.Dtos.AuthResponseDTO; // DTO con la respuesta de autenticacion (token, tipo, email, nombre).
 import com.tienda.tienda_online.Dtos.LoginDTO; // DTO con credenciales de inicio de sesion (email y password).
 import com.tienda.tienda_online.Dtos.RegistroDTO; // DTO con datos para registrar un nuevo usuario.
-import com.tienda.tienda_online.service.AuthService; // Servicio que contiene la logica de autenticacion.
+import com.tienda.tienda_online.Service.AuthService; // Servicio que contiene la logica de autenticacion.
 import jakarta.validation.Valid; // Valida los DTOs de entrada antes de ejecutar el metodo.
 import org.springframework.http.HttpStatus; // Importa codigos de estado HTTP (OK, CREATED, BAD_REQUEST, etc.).
 import org.springframework.http.ResponseEntity; // Construye respuestas HTTP con codigo de estado y cuerpo.

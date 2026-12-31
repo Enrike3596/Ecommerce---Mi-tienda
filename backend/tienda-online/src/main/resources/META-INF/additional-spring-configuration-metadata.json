@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "jwt.secret",
+      "type": "java.lang.String",
+      "description": "Clave secreta para firmar y validar los tokens JWT (minimo 32 caracteres para HS256)."
+    },
+    {
+      "name": "jwt.expiration",
+      "type": "java.lang.Long",
+      "description": "Tiempo de expiracion del token JWT en milisegundos (por defecto 86400000 = 24 horas)."
+    }
+  ]
+}

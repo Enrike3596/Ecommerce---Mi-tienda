@@ -1,4 +1,4 @@
-package com.tienda.tienda_online.service; // Paquete que agrupa los servicios de logica de negocio.
+package com.tienda.tienda_online.Service; // Paquete que agrupa los servicios de logica de negocio.
 
 import com.tienda.tienda_online.Dtos.AuthResponseDTO; // DTO con la respuesta de autenticacion (token, tipo, email, nombre).
 import com.tienda.tienda_online.Dtos.LoginDTO; // DTO con credenciales de inicio de sesion (email y password).

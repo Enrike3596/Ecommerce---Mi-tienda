@@ -1,6 +1,6 @@
 package com.tienda.tienda_online.filter; // Paquete que agrupa los filtros de peticiones HTTP de la aplicacion.
 
-import com.tienda.tienda_online.service.UsuarioDetailsServiceImpl; // Carga los detalles del usuario desde la base de datos.
+import com.tienda.tienda_online.Service.UsuarioDetailsServiceImpl; // Carga los detalles del usuario desde la base de datos.
 import com.tienda.tienda_online.util.JwtUtil; // Utilitario para generar y validar tokens JWT.
 import jakarta.servlet.FilterChain; // Permite continuar con la cadena de filtros despues de procesar.
 import jakarta.servlet.ServletException; // Excepcion para errores del filtro de servlet.
